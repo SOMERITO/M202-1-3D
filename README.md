@@ -1,44 +1,54 @@
 # Gemelo Digital B-202
 
-Proyecto de reconstrucción 3D interactiva de la unidad B-202 de la Compañía de Bomberos Jesús María N.º 202.
+Explorador 3D de la unidad B-202 de la Compañía de Bomberos Voluntarios Jesús María N.º 202.
 
-> Estado: prototipo exterior v0.5. La geometría es aproximada y debe validarse con medidas y nuevas fotografías de la unidad.
+## Abrir el visor
+Cuando GitHub Pages esté habilitado, abre:
 
-## Funciones
-- Visor 3D con órbita, zoom y vistas predefinidas.
-- Selección de compartimentos y apertura virtual.
-- Fichas para registrar inventario, notas y fotografías.
-- Galería de fotografías de referencia.
-- Guardado local y exportación/importación JSON.
-- Exportación GLB del modelo exterior provisional.
+**https://somerito.github.io/M202-1-3D/**
+
+El archivo principal es `index.html`. El visor usa Three.js 0.180.0 y carga el motor desde jsDelivr.
 
 ## Ejecutar localmente
-Requiere Python 3 y conexión a Internet para cargar Three.js desde jsDelivr.
+Requiere Python 3 y conexión a Internet para cargar Three.js.
 
-En Windows, ejecuta `ABRIR_B202_WEB.bat`. En macOS/Linux:
+**Windows**
+```bat
+python -m http.server 8000
+```
+
+**macOS / Linux**
 ```bash
-python3 server.py
+python3 -m http.server 8000
 ```
 
-## Publicar con GitHub Pages
-En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main`, carpeta `/(root)`.
+Luego visita http://localhost:8000.
 
-## Estructura
-```text
-index.html
-src/main.js
-src/styles.css
-assets/fotos-referencia/
-assets/calcomanias/
-server.py
-ABRIR_B202_WEB.bat
-CAMBIOS_v0.5.md
-```
+## Controles
+- Arrastrar con el mouse: girar la unidad.
+- Rueda: acercar o alejar.
+- Puntos de vista: frontal, laterales, posterior y superior.
+- Selección de zonas: cabina, casilleros, panel de bomba, parte posterior y techo.
+- Captura de vista, giro automático y exportación GLB del modelo provisional.
+- Galería con 11 fotografías de referencia de B-202.
 
-## Privacidad
-El proyecto incluye fotografías y emblemas de la unidad. Publica el repositorio como público únicamente si cuentas con autorización. No se debe registrar información sensible de la dotación o de seguridad operativa.
+## Publicar en GitHub Pages
+1. Entra en **Settings → Pages**.
+2. En **Build and deployment**, selecciona **GitHub Actions** como fuente.
+3. El workflow `.github/workflows/deploy-pages.yml` publicará el contenido de la rama `main` automáticamente al recibir un push.
 
-Los datos de inventario y las fotografías agregadas a las fichas se almacenan localmente en el navegador; no se sincronizan automáticamente con GitHub.
+El flujo requiere los permisos `pages: write` e `id-token: write` definidos en el archivo de workflow.
 
-## Base técnica
-Three.js 0.180.0, OrbitControls, GLTFExporter y módulos auxiliares cargados mediante import map.
+## Estado y límites
+Esta es una **reconstrucción exterior alpha**, no un modelo fotogramétrico ni un plano técnico. La geometría, proporciones y distribución de algunos elementos son aproximadas. No se deben asumir dimensiones, configuración de chasis ni equipamiento interior no confirmado por fotografías o mediciones.
+
+El inventario real de casilleros se incorporará cuando se documenten sus interiores. La aplicación no sincroniza inventarios con un servidor: las fichas exportadas son archivos locales.
+
+## Fotografías
+El directorio `assets/fotos-referencia/` contiene 11 imágenes WebP optimizadas para la galería de la aplicación.
+
+Publica el repositorio y las imágenes solamente si cuentas con autorización de la compañía. Evita agregar datos personales, códigos de acceso o detalles operativos sensibles.
+
+## Versiones
+- v1.1-alpha: visor exterior autónomo, panel de inspección, vistas, galería y exportación GLB.
+- v0.5: prototipo anterior de geometría exterior.
