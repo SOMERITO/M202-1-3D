@@ -7,18 +7,18 @@ https://somerito.github.io/M202-1-3D/
 
 El archivo principal es `index.html`. Usa Three.js 0.180.0 desde jsDelivr.
 
-## Reconstrucción fotográfica v1.3
-- Cabina de cuatro puertas con frente inclinado, parabrisas dividido, marcadores superiores, espejos y rotulación lateral.
-- Tres persianas laterales por costado, con lamas finas y divisiones del cuerpo ajustadas a las fotos.
-- Escudo y emblema del oso colocados en las persianas correspondientes del lado documentado.
-- Panel de bomba proyectado desde la fotografía real del panel, con su marco y bordes de acero/diamante.
-- Franja diamantada superior y escalón lateral corrido.
-- Parrilla frontal perforada, conjuntos ópticos, matrícula roja, peldaño y parachoques cromado.
-- Parte posterior con toldo, portón central, doble franja blanca, luces verticales, placas diamantadas y escalera lateral.
-- Ruedas con llantas claras, orificios, tuercas y banda de rodadura.
-- Conserva órbita, vistas predefinidas, selección de zonas, apertura visual de paneles, captura y exportación GLB.
-- Galería con las 11 fotografías originales de referencia.
+## Modelo estructural + texturas fotográficas v2.0
+- Base de chasis tipo escalera: dos largueros, travesaños, dos ejes, ballestas y amortiguadores representados como geometría 3D.
+- Cabina Spartan Metro Star LFD de ancho nominal 94 pulgadas (2,39 m), con techo elevado; el perfil exterior se reconstruye mediante geometría extruida.
+- Carrocería Legend Series con dos grandes persianas por costado, base, perfiles superiores y estribos metálicos.
+- Fotografías originales rectificadas y proyectadas sobre las caras laterales de carrocería, ambos costados de la cabina, panel de bomba, frontal y parte posterior.
+- El panel de bomba conserva los manómetros, controles, rótulos y salidas visibles en la fotografía original.
+- La parrilla, los grupos ópticos, el registro frontal, el chevrón posterior, el número 202 y los detalles de las superficies visibles conservan la apariencia documentada en las imágenes.
+- Cuatro ruedas visibles sobre dos ejes, con neumáticos, llantas, cubos, tuercas y guardabarros 3D.
+- Mantiene órbita libre, vistas predefinidas, selección de zonas, captura y exportación GLB.
+- La galería pública de referencia fue retirada: las fotos ahora se usan como texturas del propio modelo.
 
+**Base de configuración:** Spartan Metro Star Legend Series, cabina LFD elevada 10 pulgadas según la documentación de referencia del proyecto. La batalla exacta y las cotas completas de la unidad todavía requieren medición directa.
 ## Ejecutar localmente
 Requiere Python 3 y conexión a Internet para descargar Three.js.
 
