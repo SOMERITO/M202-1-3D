@@ -7,15 +7,16 @@ https://somerito.github.io/M202-1-3D/
 
 El archivo principal es `index.html`. Usa Three.js 0.180.0 desde jsDelivr.
 
-## Mejoras del modelo v1.1 · Realismo exterior
-- Cabina de tripulación con silueta inclinada, parabrisas dividido, ventanas laterales, marcos, espejos y pasamanos.
-- Carrocería con marcos y paneles individuales, persianas de lamas, cierres y tiradores.
-- Ruedas con banda de rodadura, flancos, llantas, tapacubos, tuercas y guardabarros.
-- Frente con parrilla de lamas, grupos ópticos, matrícula y parachoques metálico.
-- Parte posterior con placas diamantadas, portón central, escalerilla, luces y matrícula.
-- Barra de emergencia, luces de gálibo, panel de bomba y conexiones.
-- Acabados físicos con reflejos, metal, pintura, vidrio, goma y sombras.
-- Vistas, selección de zonas, apertura visual de paneles, captura y exportación GLB.
+## Reconstrucción fotográfica v1.3
+- Cabina de cuatro puertas con frente inclinado, parabrisas dividido, marcadores superiores, espejos y rotulación lateral.
+- Tres persianas laterales por costado, con lamas finas y divisiones del cuerpo ajustadas a las fotos.
+- Escudo y emblema del oso colocados en las persianas correspondientes del lado documentado.
+- Panel de bomba proyectado desde la fotografía real del panel, con su marco y bordes de acero/diamante.
+- Franja diamantada superior y escalón lateral corrido.
+- Parrilla frontal perforada, conjuntos ópticos, matrícula roja, peldaño y parachoques cromado.
+- Parte posterior con toldo, portón central, doble franja blanca, luces verticales, placas diamantadas y escalera lateral.
+- Ruedas con llantas claras, orificios, tuercas y banda de rodadura.
+- Conserva órbita, vistas predefinidas, selección de zonas, apertura visual de paneles, captura y exportación GLB.
 - Galería con las 11 fotografías originales de referencia.
 
 ## Ejecutar localmente
