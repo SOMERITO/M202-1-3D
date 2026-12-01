@@ -94,8 +94,7 @@ main{max-width:1600px;margin:auto;padding:22px 22px 30px}
    <div class="note">La geometría visible se ajusta a las fotos de B-202. Las medidas exactas, los detalles del techo y las zonas ocultas aún requieren medición en la unidad.</div>
   </aside>
  </div>
- <section class="card gallery"><div class="gallery-head"><h2>Archivo fotográfico de referencia</h2><span>Fotografías originales · noviembre 2026</span></div><div class="photos" id="photos"></div></section>
- <div class="footer"><span>PROYECTO DE DOCUMENTACIÓN 3D · JESÚS MARÍA N.º 202</span><span>El inventario real se incorporará después de la inspección interior.</span></div>
+
 </main>
 <script type="module">
 
@@ -612,16 +611,7 @@ $('#downloadData').onclick=()=>{
   const data={unidad:'B-202',version:'1.3-ajuste-geometria',zonas:zoneData,nota:'Geometría exterior y rotulación ajustadas a las fotografías aportadas. Las dimensiones ocultas siguen pendientes de medición directa.'};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='B202-ficha-realismo.json';a.click();
 };
-const photoNames=['01-frontal.webp','02-frontal-tres-cuartos.webp','03-panel-bomba.webp','04-lateral-posterior.webp','05-lateral-cabina.webp','06-posterior-tres-cuartos.webp','07-posterior.webp','08-costado-compartimentos.webp','09-perfil-cabina.webp','10-detalle-cabina.webp','11-frontal-lateral.webp'];
-const captions=['Vista frontal','Frontal tres cuartos','Panel de bomba','Lateral posterior','Lateral de cabina','Posterior tres cuartos','Vista posterior','Compartimentos y emblema','Perfil de cabina','Detalle cabina','Frontal lateral'];
-photoNames.forEach((file,i)=>{
-  const button=document.createElement('button');button.className='photo';button.title=captions[i];
-  const img=document.createElement('img');img.src='./assets/fotos-referencia/'+file;img.alt=captions[i];img.loading='lazy';
-  img.onerror=()=>button.remove();
-  const caption=document.createElement('em');caption.textContent=String(i+1).padStart(2,'0')+' · '+captions[i];
-  button.append(img,caption);$('#photos').append(button);
-  button.addEventListener('click',()=>selectZone(i===2?'pump':i>=5?'rear':'cab'));
-});
+
 const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix();};
 new ResizeObserver(resize).observe(stage);resize();
 function animate(){requestAnimationFrame(animate);if(spin)truck.rotation.y+=.0018;controls.update();renderer.render(scene,camera);}
