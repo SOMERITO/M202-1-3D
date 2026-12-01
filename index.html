@@ -1,547 +1,142 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111820">
-<title>Gemelo Digital B-202 | Jesús María 202</title>
-<meta name="description" content="Explorador tridimensional de la unidad B-202 de la Compañía de Bomberos Jesús María N.º 202.">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<style>
-:root{color-scheme:dark;--bg:#0b1117;--panel:#131d26;--panel2:#192631;--line:#2b3b48;--muted:#8fa2b2;--text:#edf3f7;--red:#e33a32;--red2:#a91f24;--amber:#efb94c;--cyan:#8ec6db}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}
-body{background:radial-gradient(ellipse at 48% 32%,#1c2a35 0,#0b1117 62%);overflow-x:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#1b2934;border-radius:8px;padding:9px 12px;transition:.18s}
-button:hover{border-color:#708898;background:#263844}button.active,.primary{background:linear-gradient(135deg,#d73731,#9f2026);border-color:#e35750}
-button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.topbar{height:68px;border-bottom:1px solid #253440;background:#0d151d;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:18px}
-.brand{display:flex;align-items:center;gap:12px}.crest{width:38px;height:38px;border:1px solid #8f3537;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#e33a32,#751d25);font-size:18px;font-weight:900}
-.brand strong{font-size:14px;letter-spacing:.1em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em}
-.topmeta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 10px}.tag.red{color:#ff9d98;border-color:#77383b;background:#371d22}
-main{max-width:1600px;margin:auto;padding:22px 22px 30px}
-.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px;gap:20px}.eyebrow{color:#ef8d86;letter-spacing:.18em;text-transform:uppercase;font-size:10px;font-weight:800}.heading h1{font-size:25px;line-height:1.12;margin:5px 0 4px;letter-spacing:-.025em}.heading p{margin:0;color:var(--muted);font-size:12px}.heading .serial{text-align:right;color:#93a9b8;font-size:11px}.heading .serial b{display:block;color:#f3f6f8;font-size:17px;letter-spacing:.12em}
-.workspace{display:grid;grid-template-columns:220px minmax(420px,1fr) 260px;gap:14px;min-height:610px}
-.card{background:linear-gradient(180deg,#17232d,#101820);border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 36px #0005}
-.left{padding:15px}.section-label{font-size:10px;color:#93a7b6;letter-spacing:.15em;font-weight:800;text-transform:uppercase;margin:1px 0 11px}
-.view-list{display:grid;gap:7px}.view-list button{text-align:left;display:flex;align-items:center;gap:10px;font-size:12px}.view-list button span{width:24px;color:#aabac5;text-align:center;font-size:15px}
-.divider{height:1px;background:var(--line);margin:17px 0}.zone-list{display:grid;gap:7px}.zone-list button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:11px;padding:9px 10px}.zone-list button small{color:var(--muted);font-size:9px}
-.stage{position:relative;min-height:610px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2c414f 0,#17232c 38%,#0d151c 77%);border-radius:13px;border:1px solid #354957}
-.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff0,transparent 70%,#03070bb0);pointer-events:none;z-index:1}
-#viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage-top{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
-.stage-top span{font-size:10px;color:#b7c7d2;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px #000}
-.stage-controls{position:absolute;z-index:3;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.control-group{display:flex;gap:6px}.stage-controls button{background:#0b141dcc;backdrop-filter:blur(12px);font-size:10px;padding:8px 10px}
-.hint{color:#b5c4cd;font-size:10px;background:#0b141dcc;backdrop-filter:blur(12px);border:1px solid #445966;border-radius:8px;padding:8px 10px}
-.right{padding:15px;display:flex;flex-direction:column;gap:12px}
-.inspect-title{display:flex;justify-content:space-between;align-items:center}.inspect-title h2{font-size:14px;margin:0}.status-dot{width:7px;height:7px;border-radius:50%;background:#65c996;display:inline-block;margin-right:6px}
-.selected{padding:12px;background:#0d171f;border:1px solid var(--line);border-radius:10px}.selected .code{color:#ef928c;font-size:10px;letter-spacing:.12em}.selected h3{font-size:17px;margin:6px 0}.selected p{font-size:11px;color:var(--muted);margin:0}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{background:#0d171f;border:1px solid var(--line);padding:10px;border-radius:9px}.stat b{display:block;font-size:16px}.stat small{color:var(--muted);font-size:9px}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.action-grid button{font-size:10px}.note{margin-top:auto;padding:10px;border-left:2px solid var(--amber);background:#211f1a;color:#d5c8a8;font-size:10px}
-.gallery{margin-top:14px;padding:13px 14px}.gallery-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.gallery-head h2{font-size:12px;margin:0;letter-spacing:.07em;text-transform:uppercase}.gallery-head span{color:var(--muted);font-size:10px}
-.photos{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px}.photo{position:relative;padding:0;overflow:hidden;border-radius:7px;background:#0a1219;aspect-ratio:4/3;border:1px solid var(--line)}.photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:.2s}.photo:hover img{opacity:1;transform:scale(1.05)}.photo em{position:absolute;bottom:4px;left:5px;font-style:normal;font-size:9px;color:white;text-shadow:0 1px 4px #000}
-.footer{display:flex;justify-content:space-between;color:#6f8492;font-size:10px;padding:12px 2px 0}
-.loading{position:absolute;z-index:4;inset:0;display:grid;place-items:center;background:#111a22;color:#bacad4;font-size:12px;letter-spacing:.1em}.loading.hidden{display:none}
-@media(max-width:1100px){.workspace{grid-template-columns:185px minmax(320px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.right .note{margin-top:0}.photos{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:700px){.topbar{padding:0 14px}.topmeta .tag:not(.red){display:none}main{padding:16px 12px}.heading{align-items:start}.heading .serial{display:none}.workspace{grid-template-columns:1fr;min-height:0}.left{order:2}.stage{order:1;min-height:430px}.right{order:3;display:flex}.view-list{grid-template-columns:repeat(3,1fr)}.view-list button{padding:8px 5px;font-size:10px}.zone-list{grid-template-columns:1fr 1fr}.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <title>B-202 | Gemelo digital 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-<header class="topbar">
- <div class="brand"><div class="crest">202</div><div><strong>GEMELO DIGITAL</strong><small>COMPAÑÍA JESÚS MARÍA · B-202</small></div></div>
- <div class="topmeta"><span class="tag">EXPLORADOR 3D</span><span class="tag red">RECONSTRUCCIÓN FOTOTEXTURIZADA</span><span>v2.0 · TEXTURAS FOTOGRÁFICAS</span></div>
-</header>
-<main>
- <div class="heading"><div><div class="eyebrow">Digital twin / Fire apparatus</div><h1>Unidad B-202</h1><p>Modelo estructural Spartan Metro Star LFD con texturas proyectadas desde las fotografías originales de B-202.</p></div><div class="serial">IDENTIFICACIÓN DE UNIDAD<b>JESÚS MARÍA · 202</b></div></div>
- <div class="workspace">
-  <aside class="card left">
-   <div class="section-label">Puntos de vista</div>
-   <div class="view-list">
-    <button class="active" data-view="orbit"><span>◉</span>Órbita libre</button>
-    <button data-view="front"><span>▣</span>Frontal</button>
-    <button data-view="driver"><span>◧</span>Lado conductor</button>
-    <button data-view="passenger"><span>◨</span>Lado acompañante</button>
-    <button data-view="rear"><span>▤</span>Posterior</button>
-    <button data-view="top"><span>⌑</span>Superior</button>
-   </div>
-   <div class="divider"></div>
-   <div class="section-label">Zonas explorables</div>
-   <div class="zone-list">
-    <button data-zone="cab"><span>Cabina</span><small>01</small></button>
-    <button data-zone="body-left"><span>Carrocería · conductor</span><small>02</small></button>
-    <button data-zone="pump"><span>Panel de bomba</span><small>03</small></button>
-    <button data-zone="body-right"><span>Carrocería · acompañante</span><small>04</small></button>
-    <button data-zone="rear"><span>Zona posterior</span><small>05</small></button>
-    <button data-zone="roof"><span>Techo</span><small>06</small></button>
-   </div>
-   <div class="divider"></div>
-   
-  </aside>
-  <section class="stage">
-   <div class="loading" id="loading">CONSTRUYENDO MODELO 3D…</div>
-   <canvas id="viewer" aria-label="Modelo tridimensional interactivo de la unidad B-202"></canvas>
-   <div class="stage-top"><span>Vista exterior · escala visual provisional</span><span>DRAG · ROTAR &nbsp; SCROLL · ZOOM</span></div>
-   <div class="stage-controls"><div class="control-group"><button id="reset">⟲ Centrar</button></div><div class="hint">Arrastra para girar · rueda para acercar · clic para inspeccionar</div></div>
-  </section>
-  <aside class="card right">
-   <div class="inspect-title"><h2>Ficha de inspección</h2><span style="font-size:9px;color:#8fa2b2"><i class="status-dot"></i>ACTIVO</span></div>
-   <div class="selected"><div class="code" id="zone-code">B-202 / EXTERIOR</div><h3 id="zone-name">Unidad completa</h3><p id="zone-desc">Selecciona una zona en el modelo o en la lista para consultar su ficha de trabajo.</p></div>
-   <div class="stat-grid"><div class="stat"><b>11</b><small>FOTOS DE REFERENCIA</small></div><div class="stat"><b>06</b><small>ZONAS DOCUMENTADAS</small></div><div class="stat"><b>0</b><small>INVENTARIOS CONFIRMADOS</small></div><div class="stat"><b>α</b><small>ESTADO DEL MODELO</small></div></div>
-   <div class="action-grid"><button id="screenshot">Captura de vista</button><button id="toggleSpin">Giro automático</button><button id="export">Exportar GLB</button><button id="downloadData">Guardar ficha</button></div>
-   <div class="note">Modelo estructural Spartan Metro Star LFD con texturas proyectadas desde fotografías reales. La batalla y las cotas completas requieren medición directa.</div>
-  </aside>
- </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span> B</span><strong>202</strong></div>
+        <div>
+          <div class="eyebrow">COMPAÑÍA DE BOMBEROS · JESÚS MARÍA N.º 202</div>
+          <div class="brand-title">Gemelo digital <span> / </span> Unidad B-202</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="save-indicator"><i></i><span id="save-status">Guardado local</span></div>
+        <button class="button button-quiet" id="import-button" title="Importar una copia de seguridad"><span class="button-icon">↥</span> Importar</button>
+        <button class="button button-quiet" id="export-button" title="Exportar inventario y fichas"><span class="button-icon">↧</span> Copia JSON</button>
+        <button class="button button-primary" id="export-glb-button" title="Exportar la geometría 3D"><span class="button-icon">⬡</span> Exportar 3D</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden />
+      </div>
+    </header>
 
-</main>
-<script type="module">
+    <main class="workspace">
+      <aside class="left-panel panel">
+        <section class="panel-section intro-section">
+          <div class="section-kicker">PROYECTO EN CONSTRUCCIÓN</div>
+          <h1>Explorador<br/>de la máquina</h1>
+          <p>Modelado estructural 3D de B-202: cabina Spartan, bastidor, ejes, seis persianas laterales de distintos tamaños, panel de bomba y conjunto posterior, todo construido con geometría 3D.</p>
+          <div class="status-chip"><span class="status-dot"></span> Modelo 3D · geometría sin texturas fotográficas</div>
+        </section>
 
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+        <section class="panel-section">
+          <div class="section-heading"><span>VISTAS</span><span class="tiny-count">01—06</span></div>
+          <div class="view-grid">
+            <button class="view-button active" data-view="3d"><span class="view-symbol">◈</span><span>3D libre</span></button>
+            <button class="view-button" data-view="driver"><span class="view-symbol">◧</span><span>Lado conductor</span></button>
+            <button class="view-button" data-view="passenger"><span class="view-symbol">◨</span><span>Lado acompañante</span></button>
+            <button class="view-button" data-view="front"><span class="view-symbol">▣</span><span>Frontal</span></button>
+            <button class="view-button" data-view="rear"><span class="view-symbol">▤</span><span>Posterior</span></button>
+            <button class="view-button" data-view="top"><span class="view-symbol">▱</span><span>Superior</span></button>
+          </div>
+        </section>
 
-const $ = (s) => document.querySelector(s);
-const canvas = $('#viewer');
-const stage = canvas.parentElement;
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#182630');
-scene.fog = new THREE.Fog('#182630', 26, 72);
+        <section class="panel-section compartments-section">
+          <div class="section-heading"><span>CASILLEROS DE REFERENCIA</span><span class="tiny-count">07</span></div>
+          <p class="section-note">Tres persianas por costado y un portón posterior. Los códigos son de trabajo para el inventario.</p>
+          <div class="compartment-list" id="compartment-list"></div>
+        </section>
 
-const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 140);
-camera.position.set(10.2, 5.6, -11.8);
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, preserveDrawingBuffer:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.16;
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-controls.minDistance = 6;
-controls.maxDistance = 29;
-controls.maxPolarAngle = Math.PI * 0.485;
-controls.target.set(-0.15, 1.65, 0);
+        
+        <section class="panel-section left-footer">
+          <div class="footer-icon">ⓘ</div>
+          <div><strong>Modelado 3D primero</strong><p>Esta etapa no utiliza fotografías como texturas. Cabina, chasis, carrocería, panel de bomba y componentes se construyen con geometría.</p></div>
+        </section>
+      </aside>
 
-const pmrem = new THREE.PMREMGenerator(renderer);
-const studio = new RoomEnvironment();
-scene.environment = pmrem.fromScene(studio, 0.04).texture;
-studio.dispose(); pmrem.dispose();
+      <section class="viewport-panel">
+        <div class="viewport-toolbar">
+          <div class="view-label"><span class="live-dot"></span><span id="viewport-view-label">VISTA 3D · ÓRBITA LIBRE</span></div>
+          <div class="viewport-tools">
+            <button class="tool-button" id="reset-camera" title="Restablecer cámara">⌖ <span>Recentrar</span></button>
+            <button class="tool-button" id="toggle-labels" title="Mostrar u ocultar etiquetas"><span>◎</span> <span id="labels-text">Ocultar etiquetas</span></button>
+          </div>
+        </div>
+        <div id="three-root" class="three-root">
+          <div class="loading-cover" id="loading-cover"><div class="loader-ring"></div><span id="loading-message">Iniciando el visor 3D de B-202…</span></div>
+          <div class="axis-indicator"><span>X</span><span>Y</span><span>Z</span></div>
+          <div class="viewport-hint"><kbd>Arrastrar</kbd> rotar <span>·</span> <kbd>Rueda</kbd> zoom <span>·</span> <kbd>Clic</kbd> seleccionar casillero</div>
+          <div class="model-watermark">B-202 <span>3D · ALPHA</span></div>
+        </div>
+        <div class="viewport-bottom">
+          <div class="selection-readout"><span class="readout-dot"></span><span id="selection-readout">Selecciona un casillero en el modelo o en la lista</span></div>
+          <div class="scale-readout">B-202 · MODELADO GEOMÉTRICO 3D</div>
+        </div>
+      </section>
 
-scene.add(new THREE.HemisphereLight(0xd8e8f1, 0x283039, 1.55));
-const key = new THREE.DirectionalLight(0xfff2e5, 3.4);
-key.position.set(8, 14, 9); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
-key.shadow.camera.left=-13; key.shadow.camera.right=13; key.shadow.camera.top=12; key.shadow.camera.bottom=-12;
-key.shadow.bias=-0.00018; scene.add(key);
-const fill = new THREE.DirectionalLight(0x9fc9e0, 1.5); fill.position.set(-8, 7, -7); scene.add(fill);
-const frontFill = new THREE.DirectionalLight(0xffffff, 1.1); frontFill.position.set(11, 4, -4); scene.add(frontFill);
-
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(180,180), new THREE.MeshStandardMaterial({color:'#111a20', roughness:0.86, metalness:0.1}));
-floor.rotation.x=-Math.PI/2; floor.position.y=-0.08; floor.receiveShadow=true; scene.add(floor);
-const grid = new THREE.GridHelper(90,90,0x50616b,0x354650); grid.position.y=-0.065; grid.material.transparent=true; grid.material.opacity=0.22; scene.add(grid);
-
-const truck = new THREE.Group(); truck.name = 'B-202 · exterior'; scene.add(truck);
-const red = new THREE.MeshPhysicalMaterial({color:'#bd171f', roughness:0.24, metalness:0.2, clearcoat:0.82, clearcoatRoughness:0.16, envMapIntensity:1.35});
-const redShade = new THREE.MeshPhysicalMaterial({color:'#8e1119', roughness:0.28, metalness:0.24, clearcoat:0.55, envMapIntensity:1.15});
-const redEdge = new THREE.MeshStandardMaterial({color:'#5b1118', roughness:0.45, metalness:0.18});
-const black = new THREE.MeshStandardMaterial({color:'#11171c', roughness:0.56, metalness:0.14});
-const rubber = new THREE.MeshStandardMaterial({color:'#090c0e', roughness:0.94, metalness:0.01});
-const rubberEdge = new THREE.MeshStandardMaterial({color:'#22282c', roughness:0.82, metalness:0.03});
-const steel = new THREE.MeshPhysicalMaterial({color:'#b8c2c8', roughness:0.19, metalness:0.94, clearcoat:0.3, envMapIntensity:1.5});
-const aluminium = new THREE.MeshPhysicalMaterial({color:'#d8dcdf', roughness:0.24, metalness:0.9, clearcoat:0.2, envMapIntensity:1.25});
-const darkSteel = new THREE.MeshStandardMaterial({color:'#303a42', roughness:0.43, metalness:0.8});
-const white = new THREE.MeshStandardMaterial({color:'#f0f0e9', roughness:0.32, metalness:0.14});
-const glass = new THREE.MeshPhysicalMaterial({color:'#122a38', roughness:0.1, metalness:0.08, transparent:true, opacity:0.9, transmission:0.05, thickness:0.08, ior:1.48, clearcoat:1, clearcoatRoughness:0.08, side:THREE.DoubleSide});
-const lensWhite = new THREE.MeshPhysicalMaterial({color:'#edf5ff', emissive:'#b5d9f4', emissiveIntensity:0.55, roughness:0.15, metalness:0.06, transmission:0.08});
-const lensAmber = new THREE.MeshStandardMaterial({color:'#ffb32b', emissive:'#ff9413', emissiveIntensity:1.0, roughness:0.18});
-const lensRed = new THREE.MeshStandardMaterial({color:'#e52c33', emissive:'#ba151c', emissiveIntensity:0.72, roughness:0.17});
-const gold = new THREE.MeshStandardMaterial({color:'#d6b05d', roughness:0.29, metalness:0.65, envMapIntensity:1.15});
-const trimWhite = new THREE.MeshStandardMaterial({color:'#ece8dc', roughness:0.36, metalness:0.24});
-
-function rounded(parent, name, size, pos, material, radius=0.045, segments=3) {
-  const mesh = new THREE.Mesh(new RoundedBoxGeometry(size[0],size[1],size[2],segments,radius), material);
-  mesh.name=name; mesh.position.set(pos[0],pos[1],pos[2]); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
-}
-function box(parent,name,size,pos,material) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0],size[1],size[2]),material);
-  mesh.name=name; mesh.position.set(pos[0],pos[1],pos[2]); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
-}
-function cylinder(parent,name,rTop,rBottom,len,pos,material,segments=32,axis='z') {
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBottom,len,segments),material);
-  mesh.name=name; mesh.position.set(pos[0],pos[1],pos[2]);
-  if(axis==='z') mesh.rotation.x=Math.PI/2;
-  if(axis==='x') mesh.rotation.z=Math.PI/2;
-  mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
-}
-function line(parent,a,b,r,material,name='trim') {
-  const va=new THREE.Vector3(...a), vb=new THREE.Vector3(...b), dir=vb.clone().sub(va);
-  const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),10),material);
-  mesh.name=name; mesh.position.copy(va.add(vb).multiplyScalar(0.5));
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
-  mesh.castShadow=true; parent.add(mesh); return mesh;
-}
-
-function canvasTexture(draw,w=1024,h=512) {
-  const c=document.createElement('canvas'); c.width=w; c.height=h;
-  draw(c.getContext('2d'),w,h);
-  const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8; return tex;
-}
-function solveAffine(src,dst){
- const [p0,p1,p2]=src,[q0,q1,q2]=dst;
- const det=(p1.x-p0.x)*(p2.y-p0.y)-(p2.x-p0.x)*(p1.y-p0.y);
- if(Math.abs(det)<1e-8)return [1,0,0,1,0,0];
- const a=((q1.x-q0.x)*(p2.y-p0.y)-(q2.x-q0.x)*(p1.y-p0.y))/det;
- const c=((p1.x-p0.x)*(q2.x-q0.x)-(p2.x-p0.x)*(q1.x-q0.x))/det;
- const e=q0.x-a*p0.x-c*p0.y;
- const b=((q1.y-q0.y)*(p2.y-p0.y)-(q2.y-q0.y)*(p1.y-p0.y))/det;
- const d=((p1.x-p0.x)*(q2.y-q0.y)-(p2.x-p0.x)*(q1.y-q0.y))/det;
- const f=q0.y-b*p0.x-d*p0.y;
- return [a,b,c,d,e,f];
-}
-function drawPhotoTriangle(ctx,image,src,dst){
- const [a,b,c,d,e,f]=solveAffine(src,dst);
- ctx.save();ctx.beginPath();ctx.moveTo(dst[0].x,dst[0].y);ctx.lineTo(dst[1].x,dst[1].y);ctx.lineTo(dst[2].x,dst[2].y);ctx.closePath();ctx.clip();
- ctx.setTransform(a,b,c,d,e,f);ctx.drawImage(image,0,0);ctx.restore();
-}
-function createPhotoTexture(url,quad,mirror,onReady){
- const image=new Image();
- image.onload=()=>{
-  const width=1024,height=512;
-  const src=quad.map(([u,v])=>({x:u*image.naturalWidth,y:v*image.naturalHeight}));
-  const dst=[{x:0,y:0},{x:width,y:0},{x:width,y:height},{x:0,y:height}];
-  const c=document.createElement('canvas');c.width=width;c.height=height;
-  const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  drawPhotoTriangle(ctx,image,[src[0],src[1],src[2]],[dst[0],dst[1],dst[2]]);
-  drawPhotoTriangle(ctx,image,[src[0],src[2],src[3]],[dst[0],dst[2],dst[3]]);
-  let finalCanvas=c;
-  if(mirror){finalCanvas=document.createElement('canvas');finalCanvas.width=width;finalCanvas.height=height;const m=finalCanvas.getContext('2d');m.translate(width,0);m.scale(-1,1);m.drawImage(c,0,0);}
-  const tex=new THREE.CanvasTexture(finalCanvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;onReady(tex);
- };
- image.onerror=()=>console.warn('No se pudo cargar textura fotográfica:',url);
- image.src=url;
-}
-const selectables=[];
-function addPhotoSurface(name,url,quad,size,position,rotationY=0,mirror=false,zone=null){
- createPhotoTexture(url,quad,mirror,texture=>{
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size[0],size[1]),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
-  mesh.name=name;mesh.position.set(position[0],position[1],position[2]);mesh.rotation.y=rotationY;
-  mesh.castShadow=false;mesh.receiveShadow=true;
-  if(zone){mesh.userData.zone=zone;selectables.push(mesh);}
-  truck.add(mesh);
- });
-}
-
-const diamondTexture=canvasTexture((ctx,w,h)=>{
-  ctx.fillStyle='#aeb8bd'; ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='rgba(255,255,255,.42)'; ctx.lineWidth=3;
-  for(let x=-h;x<w+h;x+=34){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke();ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-h,h);ctx.stroke();}
-  ctx.strokeStyle='rgba(46,58,64,.2)';ctx.lineWidth=1;
-  for(let x=-h;x<w+h;x+=34){ctx.beginPath();ctx.moveTo(x+4,0);ctx.lineTo(x+h+4,h);ctx.stroke();}
-});
-diamondTexture.wrapS=diamondTexture.wrapT=THREE.RepeatWrapping; diamondTexture.repeat.set(1.6,1);
-const diamondMat=new THREE.MeshStandardMaterial({map:diamondTexture, metalness:0.78, roughness:0.34});
-const chevronTexture=canvasTexture((ctx,w,h)=>{
-  ctx.fillStyle='#f2d226';ctx.fillRect(0,0,w,h);
-  ctx.save();ctx.lineJoin='miter';ctx.lineCap='butt';ctx.lineWidth=118;ctx.strokeStyle='#c5222b';
-  for(let k=-2;k<=2;k++){
-    const y=k*h*.40;
-    ctx.beginPath();ctx.moveTo(-80,y);ctx.lineTo(w/2,y+h*.34);ctx.lineTo(w+80,y);ctx.stroke();
-  }
-  ctx.restore();
-});
-const chevronMat=new THREE.MeshStandardMaterial({map:chevronTexture, roughness:0.48, metalness:0.08});
-const labelsGroup=new THREE.Group(); labelsGroup.name='Rotulación'; truck.add(labelsGroup);
-function decalText(text,w,h,pos,opts={}) {
-  const tex=canvasTexture((ctx,cw,ch)=>{
-    ctx.clearRect(0,0,cw,ch); ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.font=(opts.weight||'800')+' '+(opts.font||80)+'px Arial';
-    ctx.fillStyle=opts.color||'#f4ead4';
-    if(opts.stroke){ctx.lineWidth=opts.strokeWidth||5;ctx.strokeStyle=opts.stroke;ctx.strokeText(text,cw/2,ch/2);}
-    ctx.fillText(text,cw/2,ch/2);
-  },512,128);
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
-  m.position.set(...pos); m.rotation.y=opts.rotationY!==undefined?opts.rotationY:(pos[2]<-.01?Math.PI:0); labelsGroup.add(m); return m;
-}
-function addShield(sideZ,x,y) {
-  const source=new Image();
-  source.onload=()=>{
-    const c=document.createElement('canvas');c.width=256;c.height=512;
-    const ctx=c.getContext('2d');
-    // The small company crest is cropped from the actual lateral reference.
-    ctx.drawImage(source,70,500,100,200,0,0,256,512);
-    const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(.46,.92),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
-    m.position.set(x,y,sideZ);m.rotation.y=sideZ<0?Math.PI:0;truck.add(m);
-  };
-  source.src='./assets/fotos-referencia/04-lateral-posterior.webp';
-}
-function addWheel(x,z,label) {
-  const group=new THREE.Group(); group.name=label; group.position.set(x,0.79,z); truck.add(group);
-  const tire=cylinder(group,'Neumático '+label,.69,.69,.43,[0,0,0],rubber,48,'z');
-  cylinder(group,'Flanco '+label,.49,.49,.445,[0,0,0],rubberEdge,48,'z');
-  cylinder(group,'Llanta blanca de acero '+label,.405,.405,.455,[0,0,0],new THREE.MeshStandardMaterial({color:'#e6e7e4',roughness:.28,metalness:.52}),48,'z');
-  cylinder(group,'Centro '+label,.255,.255,.47,[0,0,0],steel,40,'z');
-  cylinder(group,'Tapacubo '+label,.14,.14,.48,[0,0,0],darkSteel,32,'z');
-  for(let h=0;h<8;h++){
-    const a=h*Math.PI/4;
-    cylinder(group,'Orificio de ventilación llanta',.047,.047,.018,[Math.cos(a)*.335,Math.sin(a)*.335,.239],black,20,'z');
-  }
-  for(let i=0;i<30;i++){
-    const a=i*Math.PI*2/30;
-    const tread=rounded(group,'Taco de banda', [.19,.095,.435],[Math.cos(a)*.655,Math.sin(a)*.655,0],rubberEdge,.025,2);
-    tread.rotation.z=a;
-  }
-  for(let i=0;i<10;i++){
-    const a=i*Math.PI*2/10;
-    cylinder(group,'Tuerca de rueda',.034,.034,.025,[Math.cos(a)*.315,Math.sin(a)*.315,.245],darkSteel,12,'z');
-  }
-  const hub=rounded(truck,'Guardabarros '+label,[1.72,.14,.72],[x,1.42,z],redShade,.08,4);
-  hub.userData.zone='body-left';
-  const arch=new THREE.Mesh(new THREE.TorusGeometry(.76,.055,10,44,Math.PI),steel);
-  arch.position.set(x,1.13,z+(z>0?.37:-.37)); arch.rotation.z=Math.PI; arch.castShadow=true; truck.add(arch);
-}
-function slatDoor(x,z,width,height,zone,id,withLogo=false) {
-  const group=new THREE.Group();group.name='Persiana '+id;group.position.set(x,1.0,z);truck.add(group);
-  rounded(group,'Marco empotrado '+id,[width+.13,height+.12,.075],[0,height/2,0],darkSteel,.035);
-  rounded(group,'Canto perimetral aluminio '+id,[width+.055,height+.055,.085],[0,height/2,z>0?.015:-.015],steel,.026);
-  const panelZ=z>0?.075:-.075;
-  for(let i=0;i<29;i++){
-    const yy=.055+i*(height-.11)/28;
-    rounded(group,'Lama estrecha persiana '+id,[width-.12,.061,.075],[0,yy,panelZ],i%2?red:redShade,.018,3);
-    line(group,[-width/2+.08,yy+.027,panelZ+.041],[width/2-.08,yy+.027,panelZ+.041],.004,redEdge,'Junta fina de persiana');
-  }
-  rounded(group,'Tirador horizontal persiana '+id,[width*.62,.075,.085],[0,.24,panelZ+.075],darkSteel,.025);
-  for(const px of [-width/2+.085,width/2-.085]){
-    rounded(group,'Guía vertical persiana '+id,[.055,height+.07,.09],[px,height/2,panelZ+.025],aluminium,.018);
-    for(let i=0;i<6;i++)cylinder(group,'Perno guía persiana '+id,.014,.014,.022,[px,.18+i*height*.13,panelZ+.074],darkSteel,10,'z');
-  }
-  const hit=box(group,'Selector persiana '+id,[width,height,.035],[0,height/2,panelZ+.09],new THREE.MeshBasicMaterial({transparent:true,opacity:.001,depthWrite:false}));
-  hit.userData.zone=zone;
-  if(withLogo)addShield(z>0?1.535:-1.535,x,1.0+height*.60);
-  return group;
-}
-
-const chassis=new THREE.Group();chassis.name='Chasis Spartan Metro Star · bastidor y suspensión';truck.add(chassis);
-for(const z of [-.88,.88]){
-  rounded(chassis,'Larguero longitudinal del chasis',[9.65,.24,.20],[-.18,.62,z],darkSteel,.045,4);
-  rounded(chassis,'Refuerzo interior de larguero',[8.95,.085,.12],[-.18,.49,z],black,.025,3);
-}
-for(let x=-4.48;x<=4.12;x+=.86)rounded(chassis,'Travesaño transversal del bastidor',[.16,.17,1.72],[x,.61,0],darkSteel,.025,3);
-rounded(chassis,'Placa central de unión de bastidor',[2.4,.12,1.55],[-.15,.43,0],black,.025,3);
-for(const x of [-3.36,3.33]){
-  cylinder(chassis,x<0?'Eje motriz posterior':'Eje direccional delantero',.12,.12,2.18,[x,.74,0],darkSteel,32,'z');
-  for(const side of [-1,1]){
-    for(let k=0;k<3;k++)line(chassis,[x-.66,.59-k*.035,side*.77],[x+.66,.59-k*.035,side*.77],.026,darkSteel,'Lámina de ballesta');
-    rounded(chassis,'Soporte de ballesta',[.17,.22,.16],[x-.59,.70,side*.78],steel,.025,3);
-    rounded(chassis,'Abrazadera de ballesta',[.17,.22,.16],[x+.59,.70,side*.78],steel,.025,3);
-    line(chassis,[x+.40,.69,side*.74],[x+.20,1.10,side*.73],.055,steel,'Amortiguador telescópico');
-  }
-}
-const differential=new THREE.Mesh(new THREE.SphereGeometry(.27,24,18),darkSteel);
-differential.name='Diferencial eje motriz';differential.position.set(-3.36,.74,0);differential.castShadow=true;chassis.add(differential);
-rounded(chassis,'Depósito auxiliar bajo bastidor',[2.0,.40,.82],[-1.15,.50,0],black,.09,4);
-rounded(truck,'Módulo de carrocería Legend Series',[6.42,2.5,2.72],[-1.55,2.24,0],red,.10,5);
-rounded(truck,'Zócalo inferior de carrocería',[6.53,.25,2.83],[-1.54,1.05,0],redShade,.06,3);
-rounded(truck,'Techo de carrocería',[6.62,.15,2.82],[-1.55,3.55,0],redShade,.05,3);
-for(const z of [-1,1]){
-  box(truck,'Cantonera inferior',[6.25,.085,.06],[-1.55,.93,z*1.39],steel);
-  box(truck,'Banda blanca reflectante lateral',[6.0,.13,.055],[-1.52,1.16,z*1.4],trimWhite);
-  box(truck,'Segunda línea blanca inferior',[6.0,.045,.06],[-1.52,.99,z*1.4],trimWhite);
-  box(truck,'Filete rojo separador',[6.0,.035,.06],[-1.52,1.075,z*1.4],redShade);
-  box(truck,'Moldura de techo',[6.55,.065,.07],[-1.55,3.62,z*1.38],steel);
-}
-for(const x of [-4.65,1.53])for(const z of [-1.39,1.39])rounded(truck,'Pilar estructural extremo de carrocería',[.11,2.25,.13],[x,2.22,z],redShade,.028,3);
-// The body has two large roll-up shutters per photographed side. Their faces are photo-textured below.
-for(const z of [-1,1]){
-  // The company name and unit number are only on the crew-cab side panels.
-  rounded(truck,'Banda diamantada superior lateral',[6.28,.27,.12],[-1.55,3.43,z*1.405],diamondMat,.025,3);
-  rounded(truck,'Escalón corrido lateral',[5.92,.14,.56],[-1.5,.72,z*1.52],steel,.045,3);
-  rounded(truck,'Goma antideslizante',[5.72,.035,.4],[-1.5,.81,z*1.54],black,.025,3);
-  for(let i=0;i<23;i++)box(truck,'Estría de escalón',[.045,.025,.32],[-4.25+i*.25,.835,z*1.55],darkSteel);
-}
-for(const z of [-1,1]){
-  line(truck,[-4.65,3.53,z*1.43],[-4.65,3.82,z*1.43],.038,steel,'Soporte baranda techo');
-  line(truck,[-4.65,3.82,z*1.43],[1.45,3.82,z*1.43],.038,steel,'Baranda superior');
-  line(truck,[1.45,3.82,z*1.43],[1.45,3.53,z*1.43],.038,steel,'Soporte baranda techo');
-}
-for(const x of [-4.5,-2.8,-1.1,.65,1.3]){
-  line(truck,[x,3.63,-1.23],[x,3.63,1.23],.025,steel,'Travesaño techo');
-}
-
-/* Spartan-style cab shell: sloped windshield, crew-cab rear and rounded roof. */
-const cabShape=new THREE.Shape();
-cabShape.moveTo(1.48,1.0);cabShape.lineTo(1.48,3.18);
-cabShape.quadraticCurveTo(1.50,3.42,1.78,3.45);
-cabShape.lineTo(3.72,3.45);cabShape.quadraticCurveTo(4.02,3.45,4.20,3.20);
-cabShape.lineTo(4.59,2.72);cabShape.lineTo(5.03,1.57);cabShape.lineTo(5.03,1.0);cabShape.closePath();
-const cabGeo=new THREE.ExtrudeGeometry(cabShape,{depth:2.39,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.04,curveSegments:10});
-cabGeo.translate(0,0,-1.195);
-const cab=new THREE.Mesh(cabGeo,red); cab.name='Cabina de conducción'; cab.castShadow=true; cab.receiveShadow=true; truck.add(cab); cab.userData.zone='cab';
-rounded(truck,'Capó delantero',[1.0,.38,2.57],[4.54,1.65,0],red,.12,5);
-rounded(truck,'Fascia frontal superior',[.2,.28,2.58],[5.0,2.0,0],redShade,.055,3);
-rounded(truck,'Techo elevado LFD',[2.72,.13,2.44],[2.88,3.45,0],redShade,.055,4);
-rounded(truck,'Borde techo cabina',[2.74,.055,2.48],[2.88,3.53,0],steel,.025,3);
-for(const z of [-1,1]){
-  // Actual door glass and lettering are on the photo skin; mirror assemblies remain 3D.
-  rounded(truck,'Soporte superior espejo lateral',[.08,.08,.45],[4.35,2.72,z*1.48],steel,.025,3);
-  rounded(truck,'Soporte inferior espejo lateral',[.07,.07,.42],[4.34,2.43,z*1.49],darkSteel,.025,3);
-  rounded(truck,'Carcasa espejo principal',[.22,.52,.19],[4.43,2.68,z*1.70],black,.055,4);
-  rounded(truck,'Cristal espejo principal',[.035,.40,.14],[4.54,2.68,z*1.70],glass,.025,3);
-  rounded(truck,'Espejo auxiliar',[.17,.25,.16],[4.45,2.25,z*1.68],steel,.035,3);
-}
-/* Windscreen: two real panes on the sloping cab face, separated by a central post. */
-function addWindscreenPane(zA,zB,name){
-  const geo=new THREE.BufferGeometry();
-  const v=[
-    5.015,1.66,zA, 4.59,2.75,zA, 4.59,2.75,zB,
-    5.015,1.66,zA, 4.59,2.75,zB, 5.015,1.66,zB
-  ];
-  geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
-  geo.computeVertexNormals();
-  const mesh=new THREE.Mesh(geo,glass);mesh.name=name;mesh.castShadow=false;mesh.userData.zone='cab';truck.add(mesh);
-}
-addWindscreenPane(-1.16,-.055,'Parabrisas conductor inclinado');
-addWindscreenPane(.055,1.16,'Parabrisas acompañante inclinado');
-line(truck,[5.015,1.66,-1.16],[4.59,2.75,-1.16],.035,redShade,'Pilar lateral parabrisas');
-line(truck,[5.015,1.66,1.16],[4.59,2.75,1.16],.035,redShade,'Pilar lateral parabrisas');
-line(truck,[4.59,2.75,-1.16],[4.59,2.75,1.16],.055,redShade,'Marco superior parabrisas');
-line(truck,[5.015,1.66,-1.16],[5.015,1.66,1.16],.035,steel,'Marco inferior parabrisas');
-line(truck,[5.015,1.66,0],[4.59,2.75,0],.045,redShade,'Pilar central parabrisas');
-for(const z of [-.84,.84]){
-  line(truck,[4.94,1.80,z-.30],[4.91,1.88,z+.30],.018,darkSteel,'Brazo limpiaparabrisas');
-  line(truck,[4.91,1.88,z+.30],[4.90,1.88,z+.18],.014,black,'Escobilla limpiaparabrisas');
-}
-
-/* The original frontal photograph provides the grille apertures, lamp clusters,
-   202 markings and license plate. The polished bumper remains physical geometry. */
-
-/* Emergency light bar, roof markers and work lamps. */
-rounded(truck,'Base barra de emergencia',[.43,.13,1.76],[3.95,3.52,0],black,.05,4);
-for(let i=0;i<5;i++){
-  const z=-.72+i*.36;
-  rounded(truck,'Módulo luminoso barra',[.34,.2,.27],[3.95,3.66,z],i===0||i===4?lensAmber:(i%2?lensRed:lensWhite),.065,5);
-}
-for(const z of [-.98,-.49,0,.49,.98]){
-  rounded(truck,'Marcador ámbar sobre parabrisas',[.16,.10,.16],[4.42,3.08,z],lensAmber,.045,4);
-}
-for(const z of [-1.05,1.05]){
-  rounded(truck,'Faro de trabajo superior',[.22,.18,.3],[-1.15,3.68,z],lensWhite,.04);
-}
-
-/* The pump fascia is projected from the original close-up; no generic gauge layout is invented. */
-
-/* Rear wall, high-visibility markings and central shutter come from the original rear photograph. */
-/* Wheels and fender geometry, dual visual ring and sidewall details. */
-addWheel(-3.36,-1.38,'Trasera conductor');
-addWheel(-3.36,1.38,'Trasera acompañante');
-addWheel(3.33,-1.38,'Delantera conductor');
-addWheel(3.33,1.38,'Delantera acompañante');
-for(const z of [-1,1]){
-  for(const x of [-3.36,3.33]){
-    line(truck,[x-.56,1.36,z*1.48],[x+.56,1.36,z*1.48],.035,redShade,'Borde guardabarros');
-    rounded(truck,'Reflector lateral',[.18,.1,.055],[x+.63,1.43,z*1.45],lensAmber,.02);
-  }
-  for(let i=0;i<5;i++)rounded(truck,'Reflector lateral carrocería',[.09,.18,.055],[-4.2+i*.7,1.39,z*1.45],i%2?lensWhite:lensAmber,.025);
-}
-
-/* Physical upper diamond rail, side step and lower protection. */
-for(const z of [-1,1]){
-  rounded(truck,'Perfil diamantado superior Legend',[6.30,.16,.10],[-1.55,3.48,z*1.385],diamondMat,.025,3);
-  rounded(truck,'Estribo lateral continuo',[5.92,.14,.52],[-1.50,.72,z*1.52],steel,.045,3);
-  rounded(truck,'Superficie antideslizante del estribo',[5.72,.035,.38],[-1.50,.81,z*1.54],black,.025,3);
-}
-
-/* Texturas reales rectificadas y proyectadas sobre las paredes del modelo. */
-addPhotoSurface('Carrocería Legend · lado conductor','./assets/fotos-referencia/04-lateral-posterior.webp',
- [[.014,.367],[.795,.347],[.795,.619],[.014,.589]],[4.62,2.43],[-2.34,2.30,-1.378],Math.PI,false,'body-left');
-addPhotoSurface('Carrocería Legend · lado acompañante','./assets/fotos-referencia/08-costado-compartimentos.webp',
- [[.021,.312],[.746,.393],[.704,.595],[.021,.559]],[4.62,2.43],[-2.34,2.30,1.378],0,false,'body-right');
-addPhotoSurface('Cabina Spartan · perfil lado conductor','./assets/fotos-referencia/09-perfil-cabina.webp',
- [[.075,.343],[.857,.413],[.893,.640],[.075,.640]],[3.55,2.18],[3.255,2.27,-1.205],Math.PI,true,'cab');
-addPhotoSurface('Cabina Spartan · perfil lado acompañante','./assets/fotos-referencia/09-perfil-cabina.webp',
- [[.075,.343],[.857,.413],[.893,.640],[.075,.640]],[3.55,2.18],[3.255,2.27,1.205],0,false,'cab');
-addPhotoSurface('Panel de bomba · fotografía real B-202','./assets/fotos-referencia/03-panel-bomba.webp',
- [[.259,.236],[.798,.236],[.798,.800],[.259,.795]],[1.36,2.72],[.78,2.30,-1.435],Math.PI,false,'pump');
-addPhotoSurface('Frontal Spartan · parrilla y ópticas reales','./assets/fotos-referencia/01-frontal.webp',
- [[.066,.458],[.906,.458],[.906,.639],[.066,.639]],[2.48,.98],[5.115,1.84,0],Math.PI/2,false,'cab');
-addPhotoSurface('Posterior · chevrón y portón reales','./assets/fotos-referencia/07-posterior.webp',
- [[.134,.327],[.857,.393],[.857,.760],[.134,.760]],[2.72,2.52],[-4.835,2.22,0],-Math.PI/2,false,'rear');
-
-const pickerMaterial=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false});
-const rearPick=box(truck,'Selector zona posterior',[.035,2.55,2.7],[-5.23,2.1,0],pickerMaterial);rearPick.userData.zone='rear';
-const roofPick=box(truck,'Selector zona techo',[9.15,.035,2.55],[-.1,3.92,0],pickerMaterial);roofPick.userData.zone='roof';
-for(const z of [-1,1]){
-  const cabPick=box(truck,'Selector zona cabina',[3.3,2.35,.035],[3.18,2.05,z*1.47],pickerMaterial);cabPick.userData.zone='cab';
-}
-truck.traverse(o=>{if(o.isMesh&&o.userData.zone&&!selectables.includes(o))selectables.push(o);});
-const zoneData={
- cab:['B-202 / CABINA','Cabina de conducción','Cabina de tripulación con parabrisas dividido, ventanas laterales, espejos, barra de emergencia y rotulación exterior visible en las fotografías.'],
- 'body-left':['B-202 / CARROCERÍA','Dos persianas Legend Series','Dos grandes persianas laterales y sus insignias originales, aplicadas desde las fotografías sobre las paredes tridimensionales de la carrocería.'],
- pump:['B-202 / SISTEMA DE BOMBEO','Panel de bomba real','Textura tomada de la fotografía original, con manómetros, controles, rótulos y salidas visibles. El marco y el soporte están construidos en 3D.'],
- 'body-right':['B-202 / CARROCERÍA','Compartimentos lado acompañante','Dos grandes persianas laterales y su señalización, texturizadas desde las fotografías. El bastidor, la base y los perfiles del cuerpo tienen geometría tridimensional.'],
- rear:['B-202 / PARTE POSTERIOR','Portón posterior real','La señalización amarilla y roja, el número 202, las placas metálicas, los grupos ópticos y los detalles del portón proceden de la fotografía posterior aplicada a la cara 3D.'],
- roof:['B-202 / TECHO','Techo y señalización superior','Barra de emergencia, luces de gálibo y barandas superiores. Los elementos no visibles en las fotografías se mantienen como aproximación.']
-};
-function selectZone(zone){
-  const item=zoneData[zone]; if(!item)return;
-  $('#zone-code').textContent=item[0]; $('#zone-name').textContent=item[1]; $('#zone-desc').textContent=item[2];
-  document.querySelectorAll('[data-zone]').forEach(b=>b.classList.toggle('active',b.dataset.zone===zone));
-}
-document.querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>selectZone(b.dataset.zone)));
-const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
-let pointerDown=null;
-canvas.addEventListener('pointerdown',e=>{pointerDown={x:e.clientX,y:e.clientY};});
-canvas.addEventListener('pointerup',e=>{
-  if(!pointerDown || Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y)>5){pointerDown=null;return;}
-  pointerDown=null;
-  const rect=canvas.getBoundingClientRect();
-  pointer.x=((e.clientX-rect.left)/rect.width)*2-1; pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
-  raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects(selectables,true);
-  if(hits.length){let o=hits[0].object;while(o&&!o.userData.zone)o=o.parent;if(o&&o.userData.zone)selectZone(o.userData.zone);}
-});
-const views={
- orbit:[10.2,5.6,-11.8],front:[13.5,4.4,0],driver:[-.3,4.5,-15.5],
- passenger:[-.3,4.5,15.5],rear:[-15.5,4.5,0],top:[-.5,17,.1]
-};
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-view]').forEach(v=>v.classList.remove('active'));b.classList.add('active');
-  camera.position.set(...views[b.dataset.view]);controls.target.set(-.15,1.7,0);controls.update();
-}));
-$('#reset').onclick=()=>{camera.position.set(...views.orbit);controls.target.set(-.15,1.65,0);controls.update();};
-let spin=false;
-$('#toggleSpin').onclick=()=>{spin=!spin;$('#toggleSpin').textContent=spin?'Detener giro':'Giro automático';$('#toggleSpin').classList.toggle('active',spin);};
-
-$('#screenshot').onclick=()=>{
-  renderer.render(scene,camera);const a=document.createElement('a');
-  a.download='B202-vista-realismo.png';a.href=renderer.domElement.toDataURL('image/png');a.click();
-};
-$('#export').onclick=()=>{
-  const button=$('#export');button.disabled=true;button.textContent='Preparando GLB…';
-  new GLTFExporter().parse(truck,g=>{
-    const blob=new Blob([g],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='B202-gemelo-digital-fototexturas-v2.0.glb';a.click();URL.revokeObjectURL(url);
-    button.disabled=false;button.textContent='Exportar GLB';
-  },err=>{console.error(err);button.disabled=false;button.textContent='Exportar GLB';},{binary:true});
-};
-$('#downloadData').onclick=()=>{
-  const data={unidad:'B-202',version:'2.0-texturas-fotograficas',zonas:zoneData,nota:'Geometría exterior y rotulación ajustadas a las fotografías aportadas. Las dimensiones ocultas siguen pendientes de medición directa.'};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='B202-ficha-realismo.json';a.click();
-};
-
-const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix();};
-new ResizeObserver(resize).observe(stage);resize();
-function animate(){requestAnimationFrame(animate);if(spin)truck.rotation.y+=.0018;controls.update();renderer.render(scene,camera);}
-animate();
-$('#loading').classList.add('hidden');
-selectZone('cab');
-
-</script>
+      <aside class="right-panel panel">
+        <div class="detail-topline"><span class="section-kicker">FICHA DEL ELEMENTO</span><span class="provisional-tag">EDITABLE</span></div>
+        <div id="empty-detail" class="empty-detail">
+          <div class="empty-illustration"><div class="empty-box">＋</div><div class="empty-lines"><i></i><i></i><i></i></div></div>
+          <h2>Explora la unidad</h2>
+          <p>Gira la unidad, cambia entre vistas y selecciona los accesos para inspeccionar cada pieza. En esta fase no se han aplicado fotografías como texturas: primero se construye la geometría tridimensional.</p>
+          <div class="empty-tip"><strong>Etapa actual</strong><br/>Modelado geométrico 3D puro. Cuando se aprueben las formas y proporciones, se incorporarán las fotografías como calcomanías sobre las superficies.</div>
+        </div>
+        <div id="detail-content" class="detail-content" hidden>
+          <div class="compartment-title-row">
+            <div><div class="section-kicker" id="detail-side-label">LADO CONDUCTOR</div><h2 id="detail-title">L1</h2></div>
+            <div class="door-state" id="door-state"><span></span> Puerta abierta</div>
+          </div>
+          <p class="detail-description">Ficha de almacenamiento. Completa los datos cuando revisemos físicamente este espacio.</p>
+          <div class="detail-block">
+            <div class="detail-block-heading"><span>INVENTARIO</span><span class="tiny-count" id="item-count">0 EQUIPOS</span></div>
+            <form id="item-form" class="add-item-form">
+              <input id="item-input" type="text" maxlength="90" placeholder="Nombre del equipo o herramienta…" autocomplete="off" />
+              <button type="submit" aria-label="Agregar equipo">＋</button>
+            </form>
+            <ul class="inventory-list" id="inventory-list"></ul>
+            <div class="no-items" id="no-items">Aún no hay equipos registrados.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-block-heading"><span>OBSERVACIONES</span><span class="tiny-count">NOTAS</span></div>
+            <textarea id="notes-input" rows="4" maxlength="1200" placeholder="Medidas, ubicación, estado, particularidades…"></textarea>
+            <div class="field-hint">Los cambios se guardan en este navegador.</div>
+          </div>
+          <button class="button button-outline full-button" id="close-door-button">Cerrar puerta virtual</button>
+        </div>
+        <div class="right-panel-footer"><span>VERSIÓN 3.0 · GEOMETRÍA PURA</span><span>PROYECTO B-202</span></div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+  <script>
+    // Aviso de diagnóstico si el módulo 3D no puede inicializarse.
+    window.setTimeout(() => {
+      const cover = document.getElementById('loading-cover');
+      const message = document.getElementById('loading-message');
+      if (cover && !cover.classList.contains('hidden')) {
+        cover.classList.add('error');
+        if (message) message.textContent = 'El visor no pudo iniciarse. Extrae el ZIP completo y abre ABRIR_B202_WEB.bat; se requiere conexión a Internet para Three.js.';
+      }
+    }, 12000);
+  </script>
 </body>
 </html>

@@ -1,39 +1,44 @@
-# Gemelo Digital B-202
+# Gemelo Digital B-202 · v3.0 Geometría pura
 
-Explorador 3D de la unidad B-202 de la Compañía de Bomberos Voluntarios Jesús María N.º 202.
+Visor interactivo para el modelado tridimensional detallado de la unidad B-202 de la Compañía de Bomberos Voluntarios Jesús María N.º 202.
 
 ## Abrir el visor
+
 https://somerito.github.io/M202-1-3D/
 
-El archivo principal es `index.html`. Usa Three.js 0.180.0 desde jsDelivr.
+## Etapa actual: construir el vehículo en 3D
 
-## Modelo estructural + texturas fotográficas v2.0
-- Base de chasis tipo escalera: dos largueros, travesaños, dos ejes, ballestas y amortiguadores representados como geometría 3D.
-- Cabina Spartan Metro Star LFD de ancho nominal 94 pulgadas (2,39 m), con techo elevado; el perfil exterior se reconstruye mediante geometría extruida.
-- Carrocería Legend Series con dos grandes persianas por costado, base, perfiles superiores y estribos metálicos.
-- Fotografías originales rectificadas y proyectadas sobre las caras laterales de carrocería, ambos costados de la cabina, panel de bomba, frontal y parte posterior.
-- El panel de bomba conserva los manómetros, controles, rótulos y salidas visibles en la fotografía original.
-- La parrilla, los grupos ópticos, el registro frontal, el chevrón posterior, el número 202 y los detalles de las superficies visibles conservan la apariencia documentada en las imágenes.
-- Cuatro ruedas visibles sobre dos ejes, con neumáticos, llantas, cubos, tuercas y guardabarros 3D.
-- Mantiene órbita libre, vistas predefinidas, selección de zonas, captura y exportación GLB.
-- La galería pública de referencia fue retirada: las fotos ahora se usan como texturas del propio modelo.
+- Cabina Spartan Metro Star LFD de cuatro puertas, ancho nominal de cabina de 94 pulgadas (2,39 m), techo elevado, parabrisas dividido, puertas, vidrios, espejos y habitáculo.
+- Bastidor tipo escalera con dos largueros galvanizados, travesaños, ejes, paquete de ballestas, amortiguadores, diferencial, árbol cardán, transmisión y bloque motor representados con geometría.
+- Carrocería de equipos con tres accesos laterales de distinto ancho por costado, lamas 3D, guías, marcos, bisagras, bandejas interiores y apertura virtual.
+- Arcos recortados para las ruedas traseras y delanteras, neumáticos radiales con banda de rodadura, llantas, cubos, pernos y labios de guardabarros.
+- Panel de bomba construido pieza por pieza: carcasa de acero, cubierta superior, cortina de lona, controlador, manómetros, volantes, aspiración, descargas, palanca, drenajes y plataforma diamantada.
+- Parte posterior con fondo de señalización, chevrones hechos con piezas 3D, dos cajas de acceso diamantadas, portón central, escalera en el extremo, luces, conexiones y plataforma.
+- Letras y números del vehículo con geometría extruida; no se han aplicado fotografías ni calcomanías en esta etapa.
+- Vistas frontal, posterior, superior, ambos laterales y órbita libre; inventario editable por acceso, guardado local, importación/exportación JSON y exportación GLB.
 
-**Base de configuración:** Spartan Metro Star Legend Series, cabina LFD elevada 10 pulgadas según la documentación de referencia del proyecto. La batalla exacta y las cotas completas de la unidad todavía requieren medición directa.
+Las fotografías aportadas se utilizan solo como referencia visual en esta etapa. La fase de aplicación de calcomanías y texturas fotográficas se realizará después de aprobar la forma tridimensional.
+
 ## Ejecutar localmente
-Requiere Python 3 y conexión a Internet para descargar Three.js.
+
+Requiere Python 3 y conexión a Internet para Three.js y la fuente 3D. Desde esta carpeta ejecuta:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
-En Windows también puedes ejecutar `python -m http.server 8000`. Luego abre http://localhost:8000.
 
-## Publicación
-El workflow `.github/workflows/deploy-pages.yml` publica el contenido de `main` mediante GitHub Pages. En **Settings → Pages → Build and deployment**, la fuente debe ser **GitHub Actions**.
+En Windows también funciona `python -m http.server 8000`. Luego abre `http://localhost:8000`.
 
-## Estado y límites
-Es una reconstrucción exterior basada en fotografías, no fotogrametría ni plano técnico. Las dimensiones y algunas formas siguen siendo aproximadas. No se debe asumir equipamiento interior, especificaciones ocultas o medidas no verificadas. El panel de bomba y ciertos detalles menores son aproximaciones que requieren fotografías más claras.
+## Base de referencia y precisión
 
-El inventario de casilleros se completará después de documentar sus interiores. Los registros del visor se guardan localmente en el navegador y pueden exportarse como JSON.
+El modelo parte del chasis Spartan Metro Star LFD y las referencias fotográficas de B-202. La cabina de 94 pulgadas (2,39 m) corresponde a la especificación de la familia Metro Star. La batalla y las cotas completas de esta unidad no se han medido, por lo que la escala longitudinal y algunas posiciones siguen siendo aproximadas. No es fotogrametría ni escaneo 3D.
 
-## Fotografías y privacidad
-Publica las fotografías solo con autorización de la compañía. Evita incorporar datos personales, credenciales o información operativa sensible.
+Los interiores visibles son geometría de referencia, no un inventario confirmado. Las claves L1/L2/L3, R1/R2/R3 y B1 son etiquetas de trabajo para el registro, no una codificación oficial de la compañía.
+
+## Despliegue
+
+El workflow `.github/workflows/deploy-pages.yml` publica `main` mediante GitHub Pages. En **Settings → Pages**, la fuente debe ser **GitHub Actions**.
+
+## Fase posterior de texturas
+
+Solo después de validar la silueta, proporciones y ubicación de cada pieza se prepararán las calcomanías y las texturas fotográficas, rectificadas a sus superficies correspondientes.
