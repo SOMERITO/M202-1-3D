@@ -190,6 +190,14 @@ function rod(parent,name,a,b,radius,material,radial=12){
   mesh.name=name;mesh.position.copy(va).add(vb).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
   mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
 }
+function flatStrip(parent,name,a,b,width,thickness,material){
+  const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(length,width,thickness),material);
+  mesh.name=name;
+  mesh.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);
+  mesh.rotation.z=Math.atan2(dy,dx);
+  mesh.castShadow=false;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+}
 function makeDiamondTexture(){
   return canvasTexture((ctx,w,h)=>{
     ctx.fillStyle='#bfc6c8';ctx.fillRect(0,0,w,h);
@@ -259,7 +267,7 @@ for(const side of [-1,1]){
   roundedBox(vehicle,'Cantonera superior trasera',[.13,.18,2.58],[-5.43,3.30,0],diamondMaterial,.035);
   roundedBox(vehicle,'Zócalo de carrocería',[6.80,.14,.13],[-2.02,1.16,side*1.365],steel,.035);
   const bodyStripe=[[-5.39,1.43],[-4.63,1.43],[-4.46,1.51],[-4.28,1.59],[-4.03,1.64],[-3.72,1.66],[-3.41,1.64],[-3.16,1.59],[-2.98,1.51],[-2.81,1.43],[1.34,1.43]];
-  for(let i=0;i<bodyStripe.length-1;i++)rod(vehicle,'Franja blanca reflectante sobre arco de carrocería',[bodyStripe[i][0],bodyStripe[i][1],side*1.392],[bodyStripe[i+1][0],bodyStripe[i+1][1],side*1.392],.043,white,10);
+  for(let i=0;i<bodyStripe.length-1;i++)flatStrip(vehicle,'Cinta reflectante blanca de carrocería',[bodyStripe[i][0],bodyStripe[i][1],side*1.392],[bodyStripe[i+1][0],bodyStripe[i+1][1],side*1.392],.045,.014,white);
   roundedBox(vehicle,'Filete inferior carrocería',[6.78,.035,.04],[-2.02,1.28,side*1.36],redDark,.01);
   // Narrow amber side markers distributed along the box body.
   for(const x of [-5.10,-2.95,-.72,.92]){
@@ -336,7 +344,7 @@ roundedBox(vehicle,'Consola superior tablero',[.26,.16,1.90],[4.03,2.39,0],black
 for(const z of [-.72,-.38,.38,.72])cylinder(vehicle,'Difusor ventilación tablero',.055,.055,.03,[4.19,2.30,z],steel,[0,Math.PI/2,0],20);
 // Volante del conductor y columna de dirección, orientados hacia el parabrisas.
 const steering=new THREE.Mesh(new THREE.TorusGeometry(.235,.022,10,48),black);steering.name='Volante de dirección';steering.position.set(3.82,2.35,-.66);steering.rotation.y=Math.PI/2;steering.castShadow=true;vehicle.add(steering);
-rod(vehicle,'Columna de dirección',[3.82,2.34,-.66],[4.08,2.10,-.66],.045,steel,12);
+rod(vehicle,'Columna de dirección',[3.82,2.34,-.66],[4.08,2.10,-.66],.026,steel,12);
 cylinder(vehicle,'Centro del volante',.085,.085,.08,[3.80,2.35,-.66],darkMetal,[0,Math.PI/2,0],24);
 for(let a=0;a<3;a++){const t=a*Math.PI*2/3;rod(vehicle,'Radio volante',[3.80,2.35,-.66],[3.80,2.35+Math.sin(t)*.19,-.66+Math.cos(t)*.19],.012,steel,8);}
 // Front row driver/passenger seats and two rear crew seats per side.
@@ -367,11 +375,11 @@ for(const side of [-1,1]){
   // Rear cab-door and front driver's-door details.
   roundedBox(vehicle,'Marco de panel puerta cabina',[.035,.82,.025],[2.17,1.98,side*1.22],redDark,.01);
   const cabStripe=[[.99,1.39],[1.65,1.39],[1.82,1.48],[2.02,1.58],[2.28,1.64],[2.57,1.66],[2.86,1.64],[3.12,1.58],[3.32,1.48],[3.49,1.39],[4.57,1.39]];
-  for(let i=0;i<cabStripe.length-1;i++)rod(vehicle,'Franja blanca de cabina curvada sobre guardabarros',[cabStripe[i][0],cabStripe[i][1],side*1.255],[cabStripe[i+1][0],cabStripe[i+1][1],side*1.255],.042,white,10);
+  for(let i=0;i<cabStripe.length-1;i++)flatStrip(vehicle,'Cinta reflectante blanca de cabina',[cabStripe[i][0],cabStripe[i][1],side*1.255],[cabStripe[i+1][0],cabStripe[i+1][1],side*1.255],.045,.014,white);
   roundedBox(vehicle,'Banda roja inferior cabina',[3.50,.035,.045],[2.79,1.29,side*1.235],redDark,.01);
   // Twin mirror assembly and support arms, characteristic of the reference photos.
-  rod(vehicle,'Brazo espejo superior',[4.20,2.88,side*1.22],[4.27,2.88,side*1.78],.035,darkMetal);
-  rod(vehicle,'Brazo espejo inferior',[4.18,2.55,side*1.22],[4.29,2.55,side*1.78],.028,steel);
+  rod(vehicle,'Brazo espejo superior',[4.20,2.88,side*1.22],[4.27,2.88,side*1.78],.018,darkMetal);
+  rod(vehicle,'Brazo espejo inferior',[4.18,2.55,side*1.22],[4.29,2.55,side*1.78],.014,steel);
   roundedBox(vehicle,'Carcasa espejo principal',[.25,.62,.20],[4.27,2.79,side*1.72],steel,.065);
   roundedBox(vehicle,'Cristal espejo principal',[.035,.50,.145],[4.405,2.79,side*1.74],glass,.035);
   roundedBox(vehicle,'Carcasa espejo auxiliar',[.17,.26,.16],[4.28,2.35,side*1.68],darkMetal,.05);
@@ -687,8 +695,8 @@ for(const z of [-1.12,1.12]){
   cylinder(vehicle,'Baliza roja posterior',.14,.14,.18,[-5.18,3.56,z],lightRed,[0,0,0],24);
   roundedBox(vehicle,'Foco trabajo posterior',[.18,.22,.32],[-5.52,3.43,z],lightWhite,.045);
 }
-for(const z of [-1.26,-.82]) rod(vehicle,'Larguero escalera posterior',[-5.68,1.05,z],[-5.68,3.43,z],.055,steel,16);
-for(let y=1.20;y<3.35;y+=.31) rod(vehicle,'Peldaño escalera posterior',[-5.70,y,-1.26],[-5.70,y,-.82],.04,aluminum,12);
+for(const z of [-1.26,-.82]) rod(vehicle,'Larguero escalera posterior',[-5.68,1.05,z],[-5.68,3.43,z],.024,steel,12);
+for(let y=1.20;y<3.35;y+=.31) rod(vehicle,'Peldaño escalera posterior',[-5.70,y,-1.26],[-5.70,y,-.82],.018,aluminum,10);
 // Upper rear equipment shroud: rounded textile cover with raised seams, not a photo plane.
 const rearFabric=mat('#64232a',.94,.01);
 roundedBox(vehicle,'Cubierta superior trasera de lona',[.66,.43,2.40],[-5.36,3.49,0],rearFabric,.17,7);
@@ -748,8 +756,8 @@ for(const side of [-1,1]){
 
 // Additional practical fittings visible in the reference views.
 for(const side of [-1,1]){
-  // Rear corner stainless vertical edge profile and side access handholds.
-  rod(vehicle,'Perfil vertical esquina posterior',[-5.35,1.18,side*1.39],[-5.35,3.37,side*1.39],.035,aluminum,12);
+  // Thin corner edge profile, not a projecting tube.
+  rod(vehicle,'Perfil delgado de esquina posterior',[-5.35,1.18,side*1.39],[-5.35,3.37,side*1.39],.014,aluminum,10);
   roundedBox(vehicle,'Reflector lateral posterior',[.16,.10,.045],[-5.2,1.66,side*1.39],lightRed,.02);
   roundedBox(vehicle,'Tapa lateral de servicio',[.48,.35,.045],[-5.0,1.94,side*1.40],diamondMaterial,.025);
 }
@@ -763,11 +771,8 @@ for(const side of [-1,1]){
     roundedBox(vehicle,'Reflector lateral rectangular',[.10,.045,.028],[x,1.48,side*1.39],lightWhite,.012,3);
   }
 }
-// Additional small roof-edge marker lights and polished service rails.
-for(const side of [-1,1]){
-  rod(vehicle,'Pasamanos superior lateral',[-4.95,3.55,side*1.19],[-1.05,3.55,side*1.19],.025,steel,10);
-  for(const x of [-4.75,-1.25]) rod(vehicle,'Base pasamanos superior',[x,3.42,side*1.19],[x,3.58,side*1.19],.024,darkMetal,10);
-}
+// No continuous exterior bars are fitted across the equipment body.
+ // Only the short, photographed grab handles remain on the compartment frames.
 
 // -----------------------------------------------------------------------------
 
