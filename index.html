@@ -52,7 +52,7 @@ main{max-width:1600px;margin:auto;padding:22px 22px 30px}
 <body>
 <header class="topbar">
  <div class="brand"><div class="crest">202</div><div><strong>GEMELO DIGITAL</strong><small>COMPAÑÍA JESÚS MARÍA · B-202</small></div></div>
- <div class="topmeta"><span class="tag">EXPLORADOR 3D</span><span class="tag red">MODELO EN RECONSTRUCCIÓN</span><span>v2.0 · MODELO + TEXTURAS REALES</span></div>
+ <div class="topmeta"><span class="tag">EXPLORADOR 3D</span><span class="tag red">RECONSTRUCCIÓN FOTOTEXTURIZADA</span><span>v2.0 · TEXTURAS FOTOGRÁFICAS</span></div>
 </header>
 <main>
  <div class="heading"><div><div class="eyebrow">Digital twin / Fire apparatus</div><h1>Unidad B-202</h1><p>Modelo estructural Spartan Metro Star LFD con texturas proyectadas desde las fotografías originales de B-202.</p></div><div class="serial">IDENTIFICACIÓN DE UNIDAD<b>JESÚS MARÍA · 202</b></div></div>
@@ -71,9 +71,9 @@ main{max-width:1600px;margin:auto;padding:22px 22px 30px}
    <div class="section-label">Zonas explorables</div>
    <div class="zone-list">
     <button data-zone="cab"><span>Cabina</span><small>01</small></button>
-    <button data-zone="body-left"><span>Casilleros L</span><small>02</small></button>
+    <button data-zone="body-left"><span>Carrocería · conductor</span><small>02</small></button>
     <button data-zone="pump"><span>Panel de bomba</span><small>03</small></button>
-    <button data-zone="body-right"><span>Casilleros R</span><small>04</small></button>
+    <button data-zone="body-right"><span>Carrocería · acompañante</span><small>04</small></button>
     <button data-zone="rear"><span>Zona posterior</span><small>05</small></button>
     <button data-zone="roof"><span>Techo</span><small>06</small></button>
    </div>
@@ -461,8 +461,8 @@ addPhotoSurface('Carrocería Legend · lado acompañante','./assets/fotos-refere
  [[.021,.312],[.746,.393],[.704,.595],[.021,.559]],[4.62,2.43],[-2.34,2.30,1.378],0,false,'body-right');
 addPhotoSurface('Cabina Spartan · perfil lado conductor','./assets/fotos-referencia/09-perfil-cabina.webp',
  [[.075,.343],[.857,.413],[.893,.640],[.075,.640]],[3.55,2.18],[3.255,2.27,-1.205],Math.PI,true,'cab');
-addPhotoSurface('Cabina Spartan · perfil lado acompañante','./assets/fotos-referencia/10-detalle-cabina.webp',
- [[.390,.340],[.980,.230],[.990,.700],[.390,.700]],[3.55,2.18],[3.255,2.27,1.205],0,false,'cab');
+addPhotoSurface('Cabina Spartan · perfil lado acompañante','./assets/fotos-referencia/09-perfil-cabina.webp',
+ [[.075,.343],[.857,.413],[.893,.640],[.075,.640]],[3.55,2.18],[3.255,2.27,1.205],0,false,'cab');
 addPhotoSurface('Panel de bomba · fotografía real B-202','./assets/fotos-referencia/03-panel-bomba.webp',
  [[.259,.236],[.798,.236],[.798,.800],[.259,.795]],[1.36,2.72],[.78,2.30,-1.435],Math.PI,false,'pump');
 addPhotoSurface('Frontal Spartan · parrilla y ópticas reales','./assets/fotos-referencia/01-frontal.webp',
@@ -482,8 +482,8 @@ const zoneData={
  cab:['B-202 / CABINA','Cabina de conducción','Cabina de tripulación con parabrisas dividido, ventanas laterales, espejos, barra de emergencia y rotulación exterior visible en las fotografías.'],
  'body-left':['B-202 / CARROCERÍA','Dos persianas Legend Series','Dos grandes persianas laterales y sus insignias originales, aplicadas desde las fotografías sobre las paredes tridimensionales de la carrocería.'],
  pump:['B-202 / SISTEMA DE BOMBEO','Panel de bomba real','Textura tomada de la fotografía original, con manómetros, controles, rótulos y salidas visibles. El marco y el soporte están construidos en 3D.'],
- 'body-right':['B-202 / LADO ACOMPAÑANTE','Compartimentos del lado acompañante','Se reconstruyeron marcos, persianas, escalones y señalización exterior. La disposición exacta de los casilleros se validará con fotos adicionales.'],
- rear:['B-202 / PARTE POSTERIOR','Portón y zona posterior','Se añadieron placas diamantadas, portón central, matrícula EUD-536, luces posteriores, escalera y franjas reflectantes observadas en las referencias.'],
+ 'body-right':['B-202 / CARROCERÍA','Compartimentos lado acompañante','Dos grandes persianas laterales y su señalización, texturizadas desde las fotografías. El bastidor, la base y los perfiles del cuerpo tienen geometría tridimensional.'],
+ rear:['B-202 / PARTE POSTERIOR','Portón posterior real','La señalización amarilla y roja, el número 202, las placas metálicas, los grupos ópticos y los detalles del portón proceden de la fotografía posterior aplicada a la cara 3D.'],
  roof:['B-202 / TECHO','Techo y señalización superior','Barra de emergencia, luces de gálibo y barandas superiores. Los elementos no visibles en las fotografías se mantienen como aproximación.']
 };
 function selectZone(zone){
