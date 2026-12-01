@@ -19,6 +19,12 @@ https://somerito.github.io/M202-1-3D/
 
 Las fotografías aportadas se utilizan solo como referencia visual en esta etapa. La fase de aplicación de calcomanías y texturas fotográficas se realizará después de aprobar la forma tridimensional.
 
+## Corrección visual v3.0.1
+- Las franjas reflectantes laterales y de cabina ahora son cintas planas, no cilindros.
+- Retirados los pasamanos largos exteriores que no estaban justificados por las fotografías.
+- Reducidos los diámetros de los perfiles posteriores, la escalera y los brazos de los espejos.
+- Se mantiene el modelado detallado 3D de chasis, cabina, seis accesos laterales, panel de bomba, ruedas y conjunto posterior.
+
 ## Ejecutar localmente
 
 Requiere Python 3 y conexión a Internet para Three.js y la fuente 3D. Desde esta carpeta ejecuta:
