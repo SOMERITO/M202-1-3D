@@ -226,13 +226,13 @@ function createPhotoTexture(url,quad,mirror,onReady){
  image.onerror=()=>console.warn('No se pudo cargar textura fotográfica:',url);
  image.src=url;
 }
-const photoSelectableMeshes=[];
+const selectables=[];
 function addPhotoSurface(name,url,quad,size,position,rotationY=0,mirror=false,zone=null){
  createPhotoTexture(url,quad,mirror,texture=>{
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size[0],size[1]),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
   mesh.name=name;mesh.position.set(position[0],position[1],position[2]);mesh.rotation.y=rotationY;
   mesh.castShadow=false;mesh.receiveShadow=true;
-  if(zone){mesh.userData.zone=zone;photoSelectableMeshes.push(mesh);}
+  if(zone){mesh.userData.zone=zone;selectables.push(mesh);}
   truck.add(mesh);
  });
 }
@@ -479,9 +479,7 @@ const roofPick=box(truck,'Selector zona techo',[9.15,.035,2.55],[-.1,3.92,0],pic
 for(const z of [-1,1]){
   const cabPick=box(truck,'Selector zona cabina',[3.3,2.35,.035],[3.18,2.05,z*1.47],pickerMaterial);cabPick.userData.zone='cab';
 }
-const selectables=[];
-truck.traverse(o=>{if(o.isMesh&&o.userData.zone)selectables.push(o);});
-selectables.push(...photoSelectableMeshes);
+truck.traverse(o=>{if(o.isMesh&&o.userData.zone&&!selectables.includes(o))selectables.push(o);});
 const zoneData={
  cab:['B-202 / CABINA','Cabina de conducción','Cabina de tripulación con parabrisas dividido, ventanas laterales, espejos, barra de emergencia y rotulación exterior visible en las fotografías.'],
  'body-left':['B-202 / CARROCERÍA','Dos persianas Legend Series','Dos grandes persianas laterales y sus insignias originales, aplicadas desde las fotografías sobre las paredes tridimensionales de la carrocería.'],
