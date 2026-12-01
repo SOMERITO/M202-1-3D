@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111820">
+<title>Gemelo Digital B-202 | Jesús María 202</title>
+<meta name="description" content="Explorador tridimensional de la unidad B-202 de la Compañía de Bomberos Jesús María N.º 202.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+:root{color-scheme:dark;--bg:#0b1117;--panel:#131d26;--panel2:#192631;--line:#2b3b48;--muted:#8fa2b2;--text:#edf3f7;--red:#e33a32;--red2:#a91f24;--amber:#efb94c;--cyan:#8ec6db}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 48% 32%,#1c2a35 0,#0b1117 62%);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#1b2934;border-radius:8px;padding:9px 12px;transition:.18s}
+button:hover{border-color:#708898;background:#263844}button.active,.primary{background:linear-gradient(135deg,#d73731,#9f2026);border-color:#e35750}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.topbar{height:68px;border-bottom:1px solid #253440;background:#0d151d;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:38px;height:38px;border:1px solid #8f3537;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#e33a32,#751d25);font-size:18px;font-weight:900}
+.brand strong{font-size:14px;letter-spacing:.1em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.topmeta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 10px}.tag.red{color:#ff9d98;border-color:#77383b;background:#371d22}
+main{max-width:1600px;margin:auto;padding:22px 22px 30px}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px;gap:20px}.eyebrow{color:#ef8d86;letter-spacing:.18em;text-transform:uppercase;font-size:10px;font-weight:800}.heading h1{font-size:25px;line-height:1.12;margin:5px 0 4px;letter-spacing:-.025em}.heading p{margin:0;color:var(--muted);font-size:12px}.heading .serial{text-align:right;color:#93a9b8;font-size:11px}.heading .serial b{display:block;color:#f3f6f8;font-size:17px;letter-spacing:.12em}
+.workspace{display:grid;grid-template-columns:220px minmax(420px,1fr) 260px;gap:14px;min-height:610px}
+.card{background:linear-gradient(180deg,#17232d,#101820);border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 36px #0005}
+.left{padding:15px}.section-label{font-size:10px;color:#93a7b6;letter-spacing:.15em;font-weight:800;text-transform:uppercase;margin:1px 0 11px}
+.view-list{display:grid;gap:7px}.view-list button{text-align:left;display:flex;align-items:center;gap:10px;font-size:12px}.view-list button span{width:24px;color:#aabac5;text-align:center;font-size:15px}
+.divider{height:1px;background:var(--line);margin:17px 0}.zone-list{display:grid;gap:7px}.zone-list button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:11px;padding:9px 10px}.zone-list button small{color:var(--muted);font-size:9px}
+.stage{position:relative;min-height:610px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2c414f 0,#17232c 38%,#0d151c 77%);border-radius:13px;border:1px solid #354957}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff0,transparent 70%,#03070bb0);pointer-events:none;z-index:1}
+#viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-top{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
+.stage-top span{font-size:10px;color:#b7c7d2;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.stage-controls{position:absolute;z-index:3;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.control-group{display:flex;gap:6px}.stage-controls button{background:#0b141dcc;backdrop-filter:blur(12px);font-size:10px;padding:8px 10px}
+.hint{color:#b5c4cd;font-size:10px;background:#0b141dcc;backdrop-filter:blur(12px);border:1px solid #445966;border-radius:8px;padding:8px 10px}
+.right{padding:15px;display:flex;flex-direction:column;gap:12px}
+.inspect-title{display:flex;justify-content:space-between;align-items:center}.inspect-title h2{font-size:14px;margin:0}.status-dot{width:7px;height:7px;border-radius:50%;background:#65c996;display:inline-block;margin-right:6px}
+.selected{padding:12px;background:#0d171f;border:1px solid var(--line);border-radius:10px}.selected .code{color:#ef928c;font-size:10px;letter-spacing:.12em}.selected h3{font-size:17px;margin:6px 0}.selected p{font-size:11px;color:var(--muted);margin:0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{background:#0d171f;border:1px solid var(--line);padding:10px;border-radius:9px}.stat b{display:block;font-size:16px}.stat small{color:var(--muted);font-size:9px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.action-grid button{font-size:10px}.note{margin-top:auto;padding:10px;border-left:2px solid var(--amber);background:#211f1a;color:#d5c8a8;font-size:10px}
+.gallery{margin-top:14px;padding:13px 14px}.gallery-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.gallery-head h2{font-size:12px;margin:0;letter-spacing:.07em;text-transform:uppercase}.gallery-head span{color:var(--muted);font-size:10px}
+.photos{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px}.photo{position:relative;padding:0;overflow:hidden;border-radius:7px;background:#0a1219;aspect-ratio:4/3;border:1px solid var(--line)}.photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:.2s}.photo:hover img{opacity:1;transform:scale(1.05)}.photo em{position:absolute;bottom:4px;left:5px;font-style:normal;font-size:9px;color:white;text-shadow:0 1px 4px #000}
+.footer{display:flex;justify-content:space-between;color:#6f8492;font-size:10px;padding:12px 2px 0}
+.loading{position:absolute;z-index:4;inset:0;display:grid;place-items:center;background:#111a22;color:#bacad4;font-size:12px;letter-spacing:.1em}.loading.hidden{display:none}
+@media(max-width:1100px){.workspace{grid-template-columns:185px minmax(320px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.right .note{margin-top:0}.photos{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){.topbar{padding:0 14px}.topmeta .tag:not(.red){display:none}main{padding:16px 12px}.heading{align-items:start}.heading .serial{display:none}.workspace{grid-template-columns:1fr;min-height:0}.left{order:2}.stage{order:1;min-height:430px}.right{order:3;display:flex}.view-list{grid-template-columns:repeat(3,1fr)}.view-list button{padding:8px 5px;font-size:10px}.zone-list{grid-template-columns:1fr 1fr}.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="crest">202</div><div><strong>GEMELO DIGITAL</strong><small>COMPAÑÍA JESÚS MARÍA · B-202</small></div></div>
+ <div class="topmeta"><span class="tag">EXPLORADOR 3D</span><span class="tag red">MODELO EN RECONSTRUCCIÓN</span><span>v1.1 · ALPHA</span></div>
+</header>
+<main>
+ <div class="heading"><div><div class="eyebrow">Digital twin / Fire apparatus</div><h1>Unidad B-202</h1><p>Reconstrucción exterior interactiva basada en fotografías de la unidad real.</p></div><div class="serial">IDENTIFICACIÓN DE UNIDAD<b>JESÚS MARÍA · 202</b></div></div>
+ <div class="workspace">
+  <aside class="card left">
+   <div class="section-label">Puntos de vista</div>
+   <div class="view-list">
+    <button class="active" data-view="orbit"><span>◉</span>Órbita libre</button>
+    <button data-view="front"><span>▣</span>Frontal</button>
+    <button data-view="driver"><span>◧</span>Lado conductor</button>
+    <button data-view="passenger"><span>◨</span>Lado acompañante</button>
+    <button data-view="rear"><span>▤</span>Posterior</button>
+    <button data-view="top"><span>⌑</span>Superior</button>
+   </div>
+   <div class="divider"></div>
+   <div class="section-label">Zonas explorables</div>
+   <div class="zone-list">
+    <button data-zone="cab"><span>Cabina</span><small>01</small></button>
+    <button data-zone="body-left"><span>Casilleros L</span><small>02</small></button>
+    <button data-zone="pump"><span>Panel de bomba</span><small>03</small></button>
+    <button data-zone="body-right"><span>Casilleros R</span><small>04</small></button>
+    <button data-zone="rear"><span>Zona posterior</span><small>05</small></button>
+    <button data-zone="roof"><span>Techo</span><small>06</small></button>
+   </div>
+   <div class="divider"></div>
+   <button id="labels" style="width:100%">Ocultar etiquetas</button>
+  </aside>
+  <section class="stage">
+   <div class="loading" id="loading">CONSTRUYENDO MODELO 3D…</div>
+   <canvas id="viewer" aria-label="Modelo tridimensional interactivo de la unidad B-202"></canvas>
+   <div class="stage-top"><span>Vista exterior · escala visual provisional</span><span>DRAG · ROTAR &nbsp; SCROLL · ZOOM</span></div>
+   <div class="stage-controls"><div class="control-group"><button id="reset">⟲ Centrar</button><button id="explode">Abrir panel</button></div><div class="hint">Arrastra para girar · rueda para acercar · clic para inspeccionar</div></div>
+  </section>
+  <aside class="card right">
+   <div class="inspect-title"><h2>Ficha de inspección</h2><span style="font-size:9px;color:#8fa2b2"><i class="status-dot"></i>ACTIVO</span></div>
+   <div class="selected"><div class="code" id="zone-code">B-202 / EXTERIOR</div><h3 id="zone-name">Unidad completa</h3><p id="zone-desc">Selecciona una zona en el modelo o en la lista para consultar su ficha de trabajo.</p></div>
+   <div class="stat-grid"><div class="stat"><b>11</b><small>FOTOS DE REFERENCIA</small></div><div class="stat"><b>06</b><small>ZONAS DOCUMENTADAS</small></div><div class="stat"><b>0</b><small>INVENTARIOS CONFIRMADOS</small></div><div class="stat"><b>α</b><small>ESTADO DEL MODELO</small></div></div>
+   <div class="action-grid"><button id="screenshot">Captura de vista</button><button id="toggleSpin">Giro automático</button><button id="export">Exportar GLB</button><button id="downloadData">Guardar ficha</button></div>
+   <div class="note">Geometría y dimensiones provisionales. La distribución de casilleros y el equipamiento se validarán con fotografías y medidas adicionales de B-202.</div>
+  </aside>
+ </div>
+ <section class="card gallery"><div class="gallery-head"><h2>Archivo fotográfico de referencia</h2><span>Fotografías originales · noviembre 2026</span></div><div class="photos" id="photos"></div></section>
+ <div class="footer"><span>PROYECTO DE DOCUMENTACIÓN 3D · JESÚS MARÍA N.º 202</span><span>El inventario real se incorporará después de la inspección interior.</span></div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+const $=s=>document.querySelector(s);
+const canvas=$('#viewer'), stage=canvas.parentElement;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x17242d); scene.fog=new THREE.Fog(0x17242d,22,48);
+const camera=new THREE.PerspectiveCamera(37,1,.1,100); camera.position.set(12,8,13);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.08;
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.065; controls.target.set(0,1.55,0); controls.maxPolarAngle=Math.PI*.48; controls.minDistance=6; controls.maxDistance=29;
+scene.add(new THREE.HemisphereLight(0xbdd5e5,0x242b32,2.0));
+const key=new THREE.DirectionalLight(0xfff0de,3.1); key.position.set(7,13,9); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.camera.left=-14; key.shadow.camera.right=14; key.shadow.camera.top=14; key.shadow.camera.bottom=-14; scene.add(key);
+const rim=new THREE.DirectionalLight(0x8bb8d0,2.2); rim.position.set(-8,8,-8); scene.add(rim);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x101920,roughness:.86,metalness:.12})); floor.rotation.x=-Math.PI/2; floor.position.y=-.06; floor.receiveShadow=true; scene.add(floor);
+const grid=new THREE.GridHelper(80,80,0x344957,0x263945); grid.position.y=-.045; grid.material.transparent=true; grid.material.opacity=.38; scene.add(grid);
+const truck=new THREE.Group(); truck.name='B-202'; scene.add(truck);
+const red=new THREE.MeshStandardMaterial({color:0xc82128,metalness:.42,roughness:.27});
+const redDark=new THREE.MeshStandardMaterial({color:0x811a20,metalness:.38,roughness:.34});
+const white=new THREE.MeshStandardMaterial({color:0xe9edf0,metalness:.22,roughness:.3});
+const chrome=new THREE.MeshStandardMaterial({color:0xb9c7cd,metalness:.92,roughness:.2});
+const dark=new THREE.MeshStandardMaterial({color:0x10171b,metalness:.45,roughness:.44});
+const rubber=new THREE.MeshStandardMaterial({color:0x111315,roughness:.88});
+const glass=new THREE.MeshPhysicalMaterial({color:0x253e4b,metalness:.25,roughness:.12,transparent:true,opacity:.82,clearcoat:1,clearcoatRoughness:.08});
+const amber=new THREE.MeshStandardMaterial({color:0xffb634,emissive:0x4c2300,metalness:.25,roughness:.25});
+const lamp=new THREE.MeshStandardMaterial({color:0xddeaff,emissive:0x71859a,emissiveIntensity:.5,roughness:.15});
+const yellow=new THREE.MeshStandardMaterial({color:0xffcb32,roughness:.45});
+const parts=[];
+function box(parent,w,h,d,x,y,z,mat,r=.045,name=''){const g=new RoundedBoxGeometry(w,h,d,3,r);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;if(name)m.name=name;parent.add(m);if(name)parts.push(m);return m}
+function cyl(parent,r1,r2,len,x,y,z,mat,rad=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,rad),mat);m.rotation.x=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function line(parent,a,b,r,mat){const d=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a));const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),mat);m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m}
+function textLabel(parent,text,x,y,z,size=.15,color='#f4f4f4'){const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');ctx.clearRect(0,0,512,96);ctx.font='800 48px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.shadowColor='#21090a';ctx.shadowBlur=6;ctx.fillText(text,256,48);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size*5.3,size),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));mesh.position.set(x,y,z);parent.add(mesh);return mesh}
+function infoPart(o,zone){o.userData.zone=zone;return o}
+const chassis=box(truck,9.4,.42,2.3,0,.65,0,dark,.08);
+box(truck,6.6,2.35,2.62,-1.35,2.2,0,red,.14,'Carrocería');
+box(truck,2.55,2.05,2.58,3.25,2.0,0,red,.13,'Cabina');
+box(truck,1.35,.65,2.58,4.35,1.6,0,red,.11,'Capó');
+box(truck,2.4,.17,2.5,3.28,3.12,0,redDark,.07);
+box(truck,1.15,.12,2.3,4.18,2.4,0,red,.05);
+infoPart(truck.children[truck.children.length-1],'cab');
+/* cab glass: side windows and windscreen */
+for(const z of [-1.315,1.315]){
+ box(truck,.92,.82,.035,2.72,2.63,z,glass,.035);
+ box(truck,.79,.82,.04,3.77,2.63,z,glass,.035);
+ box(truck,.06,.92,.055,3.24,2.62,z,redDark,.02);
+ box(truck,.12,.18,.08,3.25,1.84,z*1.015,chrome,.02);
+ box(truck,.22,.1,.12,3.7,1.83,z*1.02,chrome,.025);
+ box(truck,.4,.12,.08,2.6,1.83,z*1.02,chrome,.025);
+ line(truck,[3.95,2.02,z*1.02],[4.26,2.56,z*1.08],.035,chrome);
+ box(truck,.38,.26,.2,4.25,2.59,z*1.08,dark,.05);
+}
+box(truck,.045,.94,1.05,4.58,2.61,-.58,redDark,.02);
+box(truck,.045,.94,1.05,4.58,2.61,.58,redDark,.02);
+box(truck,.07,.84,.92,4.61,2.61,-.58,glass,.02);
+box(truck,.07,.84,.92,4.61,2.61,.58,glass,.02);
+box(truck,.04,.98,.06,4.66,2.61,0,chrome,.02);
+/* front face: grille and lights */
+box(truck,.12,.82,1.72,4.99,1.86,0,dark,.04);
+for(let i=0;i<11;i++)box(truck,.06,.045,1.57,5.06,1.48+i*.075-0.375,0,chrome,.018);
+box(truck,.12,.12,1.94,5.08,2.34,0,chrome,.025);
+for(const z of [-.97,.97]){
+ box(truck,.16,.46,.48,5.06,1.9,z,chrome,.055);
+ box(truck,.18,.34,.36,5.15,1.91,z,white,.045);
+ box(truck,.19,.12,.37,5.15,1.55,z,amber,.03);
+ box(truck,.1,.17,.48,5.12,2.37,z,amber,.035);
+}
+box(truck,.3,.27,2.75,5.15,.78,0,chrome,.07);
+box(truck,.18,.1,2.32,5.32,.73,0,dark,.035);
+for(const z of [-.93,.93]){box(truck,.12,.16,.16,5.29,.98,z,amber,.025)}
+/* lightbar + roof equipment */
+box(truck,.23,.2,1.65,3.15,3.32,0,dark,.04);
+for(const z of [-.57,-.2,.2,.57])box(truck,.2,.17,.27,3.15,3.35,z,z%2?amber:lamp,.05);
+box(truck,.7,.2,.85,1.65,3.48,0,redDark,.04);
+box(truck,.42,.13,.55,-.8,3.47,0,chrome,.03);
+for(const z of [-.9,.9]){line(truck,[-1.8,3.37,z],[-1.2,3.68,z],.035,chrome);line(truck,[-1.2,3.68,z],[-.7,3.37,z],.035,chrome)}
+/* compartment frames and roll-up shutters on both sides */
+function shutter(x,z,w,h,zone){
+ box(truck,w+.13,h+.16,.08,x,2.19,z*1.0,chrome,.04);
+ box(truck,w,h,.06,x,2.19,z*1.045,dark,.02);
+ for(let i=0;i<16;i++)box(truck,w-.08,.045,.07,x,1.68+i*.067,z*1.08,chrome,.012);
+ box(truck,.4,.055,.08,x,1.42,z*1.08,chrome,.015);
+ const hit=box(truck,w,h,.018,x,2.19,z*1.10,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.001}),.01);
+ infoPart(hit,zone);
+}
+shutter(-2.95,1.34,2.45,1.25,'body-left');shutter(-.15,1.34,2.55,1.25,'body-left');
+shutter(-2.95,-1.34,2.45,1.25,'body-right');shutter(-.15,-1.34,2.55,1.25,'body-right');
+for(const z of [-1,1]){
+ box(truck,6.5,.11,.045,-1.35,1.25,z*1.34,white,.025);
+ box(truck,6.5,.065,.055,-1.35,1.04,z*1.35,amber,.02);
+ textLabel(truck,'BOMBEROS',-1.55,2.97,z*1.36,.15);
+ textLabel(truck,'JESUS MARIA',-1.55,2.76,z*1.365,.12);
+ textLabel(truck,'202',.9,1.57,z*1.39,.28,'#fff');
+}
+const pump=box(truck,.92,1.08,.07,1.43,2.25,1.39,dark,.035,'Panel de bomba');infoPart(pump,'pump');
+for(let i=0;i<5;i++){
+ const x=1.08+(i%3)*.25,y=2.55-Math.floor(i/3)*.29;
+ cyl(truck,.105,.105,.035,x,y,1.45,chrome,24);cyl(truck,.072,.072,.04,x,y,1.48,white,24);
+}
+for(let i=0;i<3;i++){cyl(truck,.085,.085,.045,1.12+i*.29,1.86,1.46,amber,24)}
+textLabel(truck,'PUMP',1.43,2.89,1.45,.12,'#f1c56a');
+/* wheel arches, tires, hubs, lug bolts */
+function wheel(x,z){
+ const arch=new THREE.Mesh(new THREE.TorusGeometry(.79,.07,12,48,Math.PI),chrome);arch.rotation.z=Math.PI;arch.position.set(x,1.02,z);arch.castShadow=true;truck.add(arch);
+ const tyre=new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,.36,48),rubber);tyre.rotation.x=Math.PI/2;tyre.position.set(x,.73,z);tyre.castShadow=true;tyre.receiveShadow=true;truck.add(tyre);
+ const side=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.385,40),dark);side.rotation.x=Math.PI/2;side.position.set(x,.73,z);truck.add(side);
+ cyl(truck,.39,.39,.41,x,.73,z,chrome,40);cyl(truck,.26,.26,.43,x,.73,z,redDark,36);
+ for(let i=0;i<10;i++){const a=i*Math.PI/5;const bolt=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),white);bolt.position.set(x+Math.cos(a)*.32,.73+Math.sin(a)*.32,z+.22);truck.add(bolt)}
+}
+for(const z of [-1.3,1.3]){wheel(3.35,z);wheel(-3.45,z);wheel(-4.05,z+(z>0?.43:-.43))}
+for(const x of [3.35,-3.45]){box(truck,.22,.11,.09,x,1.53,1.34,redDark,.03);box(truck,.22,.11,.09,x,1.53,-1.34,redDark,.03)}
+/* rear chevrons and doors */
+box(truck,.1,2.25,2.6,-4.76,2.2,0,red,.07,'Zona posterior');
+box(truck,.12,1.34,1.08,-4.84,2.28,0,chrome,.05);
+box(truck,.14,1.15,.92,-4.93,2.28,0,redDark,.04);
+textLabel(truck,'202',-5.03,2.25,0,.42);
+for(let i=0;i<10;i++){
+ const bar=box(truck,.06,2.18,.22,-4.91,2.18,-1.08+i*.24,i%2?red:yellow,.012);
+ bar.rotation.x=0;
+}
+for(const z of [-.9,.9])line(truck,[-4.95,.85,z],[-4.95,3.5,z],.045,chrome);
+for(let i=0;i<8;i++)line(truck,[-4.96,.95+i*.31,-.9],[-4.96,.95+i*.31,.9],.025,chrome);
+/* side storage rails, handles, trim */
+for(const z of [-1.42,1.42]){
+ for(const x of [-4.25,-.85,1.25]){box(truck,.08,1.65,.07,x,2.16,z,chrome,.02)}
+ box(truck,6.55,.045,.045,-1.4,3.46,z,chrome,.012);
+ for(const x of [-4.2,-1.68,1.32])box(truck,.12,.08,.07,x,1.37,z,chrome,.015);
+}
+/* select zones */
+const zoneData={
+ cab:['B-202 / CABINA','Cabina de conducción','Vista exterior documentada. Pendiente de fotografiar tablero, asientos y controles interiores.'],
+ 'body-left':['B-202 / ALMACENAMIENTO','Casilleros del lado conductor','Las persianas y marcos se han aproximado con las fotografías disponibles. El contenido aún no está inventariado.'],
+ pump:['B-202 / SISTEMA DE BOMBEO','Panel de bomba','Se aprecia el panel de operación en las referencias. Faltan fotografías frontales y lectura de instrumentos.'],
+ 'body-right':['B-202 / ALMACENAMIENTO','Casilleros del lado acompañante','Distribución provisional. Se ajustará cuando tengamos fotografías completas de ese costado.'],
+ rear:['B-202 / PARTE POSTERIOR','Zona posterior','Portón, escalera y señalización en reconstrucción. Pendiente validar medidas y accesorios.'],
+ roof:['B-202 / TECHO','Equipamiento superior','Geometría preliminar. No se ha documentado todavía el conjunto completo del techo.']
+};
+function selectZone(z){const d=zoneData[z];if(!d)return;$('#zone-code').textContent=d[0];$('#zone-name').textContent=d[1];$('#zone-desc').textContent=d[2];document.querySelectorAll('[data-zone]').forEach(b=>b.classList.toggle('active',b.dataset.zone===z));truck.traverse(o=>{if(o.userData.zone===z && o.material && o.material.emissive){o.material.emissive.setHex(0x442020)}})}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(truck.children,true);if(hits.length){let o=hits[0].object;while(o && !o.userData.zone)o=o.parent;if(o?.userData.zone)selectZone(o.userData.zone)}});
+document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>selectZone(b.dataset.zone));
+const views={orbit:[12,8,13],front:[12,5,0],driver:[0,5,13],passenger:[0,5,-13],rear:[-13,5,0],top:[0,18,.1]};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const p=views[b.dataset.view];camera.position.set(...p);controls.target.set(0,1.6,0);controls.update()});
+$('#reset').onclick=()=>{camera.position.set(12,8,13);controls.target.set(0,1.55,0);controls.update()};
+let spin=false;$('#toggleSpin').onclick=()=>{spin=!spin;$('#toggleSpin').classList.toggle('active',spin);$('#toggleSpin').textContent=spin?'Detener giro':'Giro automático'};
+let labels=true;$('#labels').onclick=()=>{labels=!labels;truck.children.forEach(o=>{if(o.geometry?.type==='PlaneGeometry')o.visible=labels});$('#labels').textContent=labels?'Ocultar etiquetas':'Mostrar etiquetas'};
+$('#explode').onclick=()=>selectZone('body-left');
+$('#screenshot').onclick=()=>{renderer.render(scene,camera);const a=document.createElement('a');a.download='B202-vista-3D.png';a.href=renderer.domElement.toDataURL('image/png');a.click()};
+$('#export').onclick=()=>new GLTFExporter().parse(truck,g=>{const blob=new Blob([g],{type:'model/gltf-binary'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='B202-exterior-provisional.glb';a.click();URL.revokeObjectURL(a.href)},e=>console.error(e),{binary:true});
+$('#downloadData').onclick=()=>{const data={unidad:'B-202',version:'1.1-alpha',zonas:zoneData,nota:'Geometría aproximada pendiente de validar con medidas y fotografías.'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='B202-ficha.json';a.click()};
+const photoNames=['01-frontal.webp','02-frontal-tres-cuartos.webp','03-panel-bomba.webp','04-lateral-posterior.webp','05-lateral-cabina.webp','06-posterior-tres-cuartos.webp','07-posterior.webp','08-costado-compartimentos.webp','09-perfil-cabina.webp','10-detalle-cabina.webp','11-frontal-lateral.webp'];
+const names=['Frontal','Tres cuartos','Panel bomba','Lateral posterior','Lateral cabina','Posterior tres cuartos','Posterior','Compartimentos','Perfil cabina','Detalle cabina','Frontal lateral'];
+photoNames.forEach((f,i)=>{const b=document.createElement('button');b.className='photo';b.title=names[i];const im=document.createElement('img');im.src='./assets/fotos-referencia/'+f;im.alt=names[i];im.loading='lazy';im.onerror=()=>{b.style.display='none'};const em=document.createElement('em');em.textContent=String(i+1).padStart(2,'0')+' · '+names[i];b.append(im,em);$('#photos').append(b);b.onclick=()=>{im.scrollIntoView({behavior:'smooth',block:'nearest'});selectZone(i===2?'pump':i>=6?'rear':'cab')}});
+function animate(){requestAnimationFrame(animate);if(spin)truck.rotation.y+=.0025;controls.update();renderer.render(scene,camera)}
+animate();$('#loading').classList.add('hidden');selectZone('cab');
+</script>
+</body>
+</html>
