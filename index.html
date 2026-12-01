@@ -52,7 +52,7 @@ main{max-width:1600px;margin:auto;padding:22px 22px 30px}
 <body>
 <header class="topbar">
  <div class="brand"><div class="crest">202</div><div><strong>GEMELO DIGITAL</strong><small>COMPAÑÍA JESÚS MARÍA · B-202</small></div></div>
- <div class="topmeta"><span class="tag">EXPLORADOR 3D</span><span class="tag red">MODELO EN RECONSTRUCCIÓN</span><span>v1.2 · FIDELIDAD FOTOGRÁFICA</span></div>
+ <div class="topmeta"><span class="tag">EXPLORADOR 3D</span><span class="tag red">MODELO EN RECONSTRUCCIÓN</span><span>v1.3 · AJUSTE DE GEOMETRÍA</span></div>
 </header>
 <main>
  <div class="heading"><div><div class="eyebrow">Digital twin / Fire apparatus</div><h1>Unidad B-202</h1><p>Reconstrucción exterior fotográfica de B-202, con geometría y rotulación ajustadas a las referencias reales.</p></div><div class="serial">IDENTIFICACIÓN DE UNIDAD<b>JESÚS MARÍA · 202</b></div></div>
@@ -229,9 +229,9 @@ function addShield(sideZ,x,y) {
     const c=document.createElement('canvas');c.width=256;c.height=512;
     const ctx=c.getContext('2d');
     // The small company crest is cropped from the actual lateral reference.
-    ctx.drawImage(source,38,600,118,225,0,0,256,512);
+    ctx.drawImage(source,70,500,100,200,0,0,256,512);
     const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(.54,.92),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(.46,.92),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
     m.position.set(x,y,sideZ);m.rotation.y=sideZ<0?Math.PI:0;truck.add(m);
   };
   source.src='./assets/fotos-referencia/04-lateral-posterior.webp';
@@ -293,23 +293,27 @@ for(const z of [-1,1]){
   box(truck,'Filete rojo separador',[6.0,.035,.06],[-1.52,1.075,z*1.4],redShade);
   box(truck,'Moldura de techo',[6.55,.065,.07],[-1.55,3.62,z*1.38],steel);
 }
-for(const x of [-4.65,-.08,1.53]) {
+for(const x of [-4.65,-2.82,-1.03,.31,1.53]) {
   for(const z of [-1.39,1.39]) {
     rounded(truck,'Pilar de carrocería',[.105,2.15,.12],[x,2.23,z],redShade,.025);
     for(let y=1.35;y<3.3;y+=.47)cylinder(truck,'Remache de carrocería',.024,.024,.025,[x,y,z*1.04],steel,12,'z');
   }
 }
-// From the side photographs: front equipment shutter carries the crest;
- // the rear shutter carries the bear emblem.
-slatDoor(-3.38,1.425,2.18,2.12,'body-left','L1',false);
-slatDoor(-.82,1.425,2.28,2.12,'body-left','L2',true);
-slatDoor(-3.38,-1.425,2.18,2.12,'body-right','R1',false);
-slatDoor(-.82,-1.425,2.28,2.12,'body-right','R2',false);
+// Side documented in photos 04/08: three independent roll-up doors.
+ // Rear shutter = bear; middle shutter = plain; forward shutter = company crest.
+slatDoor(-3.76,1.425,1.66,2.12,'body-left','L1',false);
+slatDoor(-1.97,1.425,1.68,2.12,'body-left','L2',false);
+slatDoor(-.43,1.425,1.28,2.12,'body-left','L3',true);
+// Opposite side uses the same three-bay division; its decals are not assumed.
+slatDoor(-3.76,-1.425,1.66,2.12,'body-right','R1',false);
+slatDoor(-1.97,-1.425,1.68,2.12,'body-right','R2',false);
+slatDoor(-.43,-1.425,1.28,2.12,'body-right','R3',false);
 for(const z of [-1,1]){
   // The company name and unit number are only on the crew-cab side panels.
-  rounded(truck,'Escalón lateral',[4.25,.14,.56],[-1.5,.72,z*1.52],steel,.045,3);
-  rounded(truck,'Goma antideslizante',[3.95,.035,.4],[-1.5,.81,z*1.54],black,.025,3);
-  for(let i=0;i<16;i++)box(truck,'Estría de escalón',[.045,.025,.32],[-3.34+i*.245,.835,z*1.55],darkSteel);
+  rounded(truck,'Banda diamantada superior lateral',[6.28,.27,.12],[-1.55,3.43,z*1.405],diamondMat,.025,3);
+  rounded(truck,'Escalón corrido lateral',[5.92,.14,.56],[-1.5,.72,z*1.52],steel,.045,3);
+  rounded(truck,'Goma antideslizante',[5.72,.035,.4],[-1.5,.81,z*1.54],black,.025,3);
+  for(let i=0;i<23;i++)box(truck,'Estría de escalón',[.045,.025,.32],[-4.25+i*.25,.835,z*1.55],darkSteel);
 }
 for(const z of [-1,1]){
   line(truck,[-4.65,3.53,z*1.43],[-4.65,3.82,z*1.43],.038,steel,'Soporte baranda techo');
@@ -436,10 +440,10 @@ for(const z of [-1.05,1.05]){
 /* The pump panel is placed in the actual side bay between crew cab and body.
    Its face uses the supplied close-up photograph instead of invented gauges. */
 const pumpGroup=new THREE.Group();pumpGroup.name='Panel de bomba real';truck.add(pumpGroup);
-rounded(pumpGroup,'Marco exterior acero panel bomba',[1.18,2.34,.11],[1.02,2.03,-1.46],steel,.045,4);
-rounded(pumpGroup,'Borde lateral diamantado bomba',[.17,2.40,.12],[.36,2.03,-1.49],diamondMat,.025,3);
-rounded(pumpGroup,'Borde lateral derecho bomba',[.15,2.40,.12],[1.68,2.03,-1.49],diamondMat,.025,3);
-rounded(pumpGroup,'Plataforma inferior panel bomba',[1.48,.14,.62],[1.02,.79,-1.66],diamondMat,.035,3);
+rounded(pumpGroup,'Marco exterior acero panel bomba',[1.18,2.34,.11],[1.02,2.03,1.46],steel,.045,4);
+rounded(pumpGroup,'Borde lateral diamantado bomba',[.17,2.40,.12],[.36,2.03,1.49],diamondMat,.025,3);
+rounded(pumpGroup,'Borde lateral derecho bomba',[.15,2.40,.12],[1.68,2.03,1.49],diamondMat,.025,3);
+rounded(pumpGroup,'Plataforma inferior panel bomba',[1.48,.14,.62],[1.02,.79,1.66],diamondMat,.035,3);
 const pumpImage=new Image();
 pumpImage.onload=()=>{
   const c=document.createElement('canvas');c.width=512;c.height=1200;
@@ -448,18 +452,22 @@ pumpImage.onload=()=>{
   const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;
   const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.06,2.49),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
   panel.name='Fotografía del panel de bomba B-202';
-  panel.position.set(1.02,2.06,-1.555);panel.rotation.y=Math.PI;panel.scale.x=-1;panel.userData.zone='pump';pumpGroup.add(panel);
+  panel.position.set(1.02,2.06,1.555);panel.userData.zone='pump';pumpGroup.add(panel);
 };
 pumpImage.src='./assets/fotos-referencia/03-panel-bomba.webp';
-const pumpPicker=box(pumpGroup,'Selector de panel de bomba',[1.10,2.42,.04],[1.02,2.06,-1.57],new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
+const pumpPicker=box(pumpGroup,'Selector de panel de bomba',[1.10,2.42,.04],[1.02,2.06,1.57],new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
 pumpPicker.userData.zone='pump';
 
 /* Rear assembly: high-visibility V chevrons, center shutter, diamond plate and ladder. */
 const rearChevron=new THREE.Mesh(new THREE.PlaneGeometry(2.68,2.12),chevronMat);
 rearChevron.name='Señalización posterior roja y amarilla';rearChevron.position.set(-4.76,2.18,0);rearChevron.rotation.y=-Math.PI/2;truck.add(rearChevron);
 rounded(truck,'Tapa posterior superior',[.34,.46,2.74],[-4.83,3.17,0],redShade,.08,4);
-rounded(truck,'Lona enrollada superior posterior',[.28,.30,2.36],[-5.04,3.43,0],red,.12,6);
-for(const z of [-.82,-.28,.28,.82])rounded(truck,'Banda de sujeción lona posterior',[.08,.32,.045],[-4.91,3.42,z],darkSteel,.025,3);
+const tarpMat=new THREE.MeshStandardMaterial({color:'#6b2929',roughness:.94,metalness:0});
+rounded(truck,'Toldo de lona posterior',[.26,.46,2.52],[-5.04,3.48,0],tarpMat,.045,4);
+for(const z of [-.82,-.28,.28,.82]){
+  line(truck,[-5.19,3.30,z],[-5.19,3.66,z],.012,redShade,'Pliegue de lona posterior');
+  rounded(truck,'Correa de sujeción lona posterior',[.08,.30,.045],[-4.91,3.48,z],darkSteel,.025,3);
+}
 rounded(truck,'Placa superior posterior',[.07,.22,2.52],[-5.02,3.25,0],steel,.03,3);
 rounded(truck,'Marco posterior izquierdo',[.11,2.25,.91],[-4.84,2.03,-.87],steel,.045);
 rounded(truck,'Marco posterior derecho',[.11,2.25,.91],[-4.84,2.03,.87],steel,.045);
@@ -468,6 +476,7 @@ rounded(truck,'Placa diamantada posterior derecha',[.055,2.12,.78],[-4.91,2.04,.
 rounded(truck,'Marco acceso posterior',[.08,1.55,.88],[-4.96,1.73,0],steel,.04);
 rounded(truck,'Persiana central posterior',[.075,1.43,.78],[-5.02,1.73,0],redShade,.03);
 for(let i=0;i<14;i++)box(truck,'Lama portón posterior',[.045,.055,.72],[-5.075,1.08+i*.097,0],i%2?red:redShade);
+for(const y of [1.12,1.25])box(truck,'Franja blanca portón posterior',[.055,.055,.76],[-5.11,y,0],trimWhite);
 decalText('202',.92,.55,[-5.105,1.74,0],{font:158,color:'#e7c675',stroke:'#6c171c',strokeWidth:12,rotationY:-Math.PI/2});
 const rearPlate=rounded(truck,'Matrícula posterior',[.055,.22,.53],[-5.12,.72,.98],darkSteel,.02,3);
 decalText('EUD-536',.43,.105,[-5.16,.72,.98],{font:48,color:'#fff',rotationY:-Math.PI/2});
@@ -479,10 +488,12 @@ for(const side of [-1,1]){
   rounded(truck,'Lente ámbar posterior central',[.08,.18,.23],[-5.22,1.53,z],lensAmber,.028,3);
   rounded(truck,'Lente blanca posterior inferior',[.08,.20,.23],[-5.22,1.29,z],lensWhite,.028,3);
 }
-for(const z of [-.98,.98]){
-  line(truck,[-5.18,.88,z],[-5.18,3.48,z],.035,steel,'Larguero escalera posterior');
+// Rear ladder is fixed to one outer edge, as shown in the straight rear photo.
+for(const z of [-1.26,-.78]){
+  line(truck,[-5.18,.76,z],[-5.18,3.38,z],.035,steel,'Larguero escalera posterior');
 }
-for(let i=0;i<9;i++)line(truck,[-5.18,1.0+i*.29,-.98],[-5.18,1.0+i*.29,.98],.028,steel,'Peldaño escalera posterior');
+for(let i=0;i<7;i++)line(truck,[-5.18,.88+i*.39,-1.26],[-5.18,.88+i*.39,-.78],.032,steel,'Peldaño escalera posterior');
+for(const z of [-1.26,-.78])line(truck,[-5.18,3.34,z],[-5.18,3.58,z],.032,steel,'Asa superior escalera posterior');
 for(const z of [-1.31,1.31]){
   rounded(truck,'Ala posterior',[.3,.25,.28],[-4.72,.83,z],redShade,.045);
   rounded(truck,'Luz lateral trasera',[.18,.27,.1],[-4.93,1.19,z],lensRed,.035);
@@ -513,8 +524,8 @@ emblemImage.onload=()=>{
   const ctx=c.getContext('2d');
   ctx.drawImage(emblemImage,190,405,320,450,0,0,640,900);
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const d=new THREE.Mesh(new THREE.PlaneGeometry(1.38,1.47),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
-  d.name='Emblema original del oso B-202';d.position.set(-3.38,2.22,1.545);d.rotation.y=0;truck.add(d);
+  const d=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.62),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+  d.name='Emblema del oso en persiana posterior';d.position.set(-3.76,2.18,1.545);d.rotation.y=0;truck.add(d);
 };
 emblemImage.src='./assets/fotos-referencia/08-costado-compartimentos.webp';
 
@@ -542,7 +553,7 @@ const selectables=[];
 truck.traverse(o=>{if(o.isMesh&&o.userData.zone)selectables.push(o);});
 const zoneData={
  cab:['B-202 / CABINA','Cabina de conducción','Cabina de tripulación con parabrisas dividido, ventanas laterales, espejos, barra de emergencia y rotulación exterior visible en las fotografías.'],
- 'body-left':['B-202 / LADO CONDUCTOR','Compartimentos del lado conductor','Persianas con lamas individuales, marco metálico, tiradores, bisagras y emblema visible en la fotografía lateral. La distribución interior sigue pendiente de inventario.'],
+ 'body-left':['B-202 / LADO CONDUCTOR','Tres persianas y panel de bomba','Tres persianas independientes: la trasera con el oso, la central lisa y la delantera con el escudo. El panel de bomba se representa en el costado fotografiado.'],
  pump:['B-202 / SISTEMA DE BOMBEO','Panel de bomba','Panel con manómetros, controles y conexiones dibujados a modo de aproximación. Se debe ajustar con una toma frontal nítida del panel real.'],
  'body-right':['B-202 / LADO ACOMPAÑANTE','Compartimentos del lado acompañante','Se reconstruyeron marcos, persianas, escalones y señalización exterior. La disposición exacta de los casilleros se validará con fotos adicionales.'],
  rear:['B-202 / PARTE POSTERIOR','Portón y zona posterior','Se añadieron placas diamantadas, portón central, matrícula EUD-536, luces posteriores, escalera y franjas reflectantes observadas en las referencias.'],
@@ -598,7 +609,7 @@ $('#export').onclick=()=>{
   },err=>{console.error(err);button.disabled=false;button.textContent='Exportar GLB';},{binary:true});
 };
 $('#downloadData').onclick=()=>{
-  const data={unidad:'B-202',version:'1.2-fidelidad-fotografica',zonas:zoneData,nota:'Geometría exterior y rotulación ajustadas a las fotografías aportadas. Las dimensiones ocultas siguen pendientes de medición directa.'};
+  const data={unidad:'B-202',version:'1.3-ajuste-geometria',zonas:zoneData,nota:'Geometría exterior y rotulación ajustadas a las fotografías aportadas. Las dimensiones ocultas siguen pendientes de medición directa.'};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='B202-ficha-realismo.json';a.click();
 };
 const photoNames=['01-frontal.webp','02-frontal-tres-cuartos.webp','03-panel-bomba.webp','04-lateral-posterior.webp','05-lateral-cabina.webp','06-posterior-tres-cuartos.webp','07-posterior.webp','08-costado-compartimentos.webp','09-perfil-cabina.webp','10-detalle-cabina.webp','11-frontal-lateral.webp'];
