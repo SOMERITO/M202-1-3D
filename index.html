@@ -218,7 +218,7 @@ function decalText(text,w,h,pos,opts={}) {
     ctx.fillText(text,cw/2,ch/2);
   },512,128);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
-  m.position.set(...pos); if(opts.rotationY!==undefined)m.rotation.y=opts.rotationY; labelsGroup.add(m); return m;
+  m.position.set(...pos); m.rotation.y=opts.rotationY!==undefined?opts.rotationY:(pos[2]<-.01?Math.PI:0); labelsGroup.add(m); return m;
 }
 function addShield(sideZ,x,y) {
   const tex=canvasTexture((ctx,w,h)=>{
@@ -428,9 +428,9 @@ rounded(truck,'Placa diamantada posterior derecha',[.055,2.12,.78],[-4.91,2.04,.
 rounded(truck,'Marco acceso posterior',[.08,1.55,.88],[-4.96,1.73,0],steel,.04);
 rounded(truck,'Persiana central posterior',[.075,1.43,.78],[-5.02,1.73,0],redShade,.03);
 for(let i=0;i<14;i++)box(truck,'Lama portón posterior',[.045,.055,.72],[-5.075,1.08+i*.097,0],i%2?red:redShade);
-decalText('202',.58,.34,[-5.105,1.74,0],{font:115,color:'#e7c675',stroke:'#6c171c',strokeWidth:10,rotationY:Math.PI/2});
+decalText('202',.58,.34,[-5.105,1.74,0],{font:115,color:'#e7c675',stroke:'#6c171c',strokeWidth:10,rotationY:-Math.PI/2});
 const rearPlate=rounded(truck,'Matrícula posterior',[.055,.22,.53],[-5.12,.72,.98],darkSteel,.02,3);
-decalText('EUD-536',.43,.105,[-5.16,.72,.98],{font:48,color:'#fff',rotationY:Math.PI/2});
+decalText('EUD-536',.43,.105,[-5.16,.72,.98],{font:48,color:'#fff',rotationY:-Math.PI/2});
 rounded(truck,'Parachoques trasero',[.42,.26,2.93],[-5.0,.55,0],steel,.075,4);
 for(let i=0;i<9;i++){
   const z=-1.03+i*.258;
@@ -492,6 +492,12 @@ for(const z of [-1,1]){
 }
 decalText('JESÚS MARÍA',1.22,.16,[2.82,1.5,-1.45],{font:62,color:'#f3e4c4'});
 decalText('JESÚS MARÍA',1.22,.16,[2.82,1.5,1.45],{font:62,color:'#f3e4c4'});
+const pickerMaterial=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false});
+const rearPick=box(truck,'Selector zona posterior',[.035,2.55,2.7],[-5.23,2.1,0],pickerMaterial);rearPick.userData.zone='rear';
+const roofPick=box(truck,'Selector zona techo',[9.15,.035,2.55],[-.1,3.92,0],pickerMaterial);roofPick.userData.zone='roof';
+for(const z of [-1,1]){
+  const cabPick=box(truck,'Selector zona cabina',[3.3,2.35,.035],[3.18,2.05,z*1.47],pickerMaterial);cabPick.userData.zone='cab';
+}
 const selectables=[];
 truck.traverse(o=>{if(o.isMesh&&o.userData.zone)selectables.push(o);});
 const zoneData={
