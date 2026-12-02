@@ -31,9 +31,9 @@ const compartmentMeta = [
   { id: 'RC', side: 'Acompañante', type: 'hinged-cab', x: 1.24, y: 1.48, z: 1.21, width: 0.44, height: 0.66, label: 'Cabina inferior der. (11)' },
   { id: 'R1', side: 'Acompañante', type: 'rollup', x: -2.55, y: 2.50, z: 1.36, width: 1.90, height: 1.44, shelves: [1.95, 2.52], label: 'Central sobre rueda der.' },
   { id: 'R2', side: 'Acompañante', type: 'rollup', x: -4.46, y: 2.18, z: 1.36, width: 1.72, height: 2.08, shelves: [1.30, 1.88, 2.48], hasLowStripe: true, hasBearEmblem: true, label: 'Posterior profundo der.' },
-  { id: 'B1', side: 'Posterior', type: 'rollup-rear', x: -5.54, y: 1.62, z: 0, width: 1.22, height: 1.12, shelves: [1.22, 1.66], label: 'Persiana central 202' },
-  { id: 'BL', side: 'Posterior', type: 'hinged-rear', x: -5.54, y: 2.42, z: -0.94, width: 0.50, height: 1.04, shelves: [2.05, 2.50], label: 'Gabinete diamantado izq.' },
-  { id: 'BR', side: 'Posterior', type: 'hinged-rear', x: -5.54, y: 2.42, z: 0.94, width: 0.50, height: 1.04, shelves: [2.05, 2.50], label: 'Gabinete diamantado der.' }
+  { id: 'B1', side: 'Posterior', type: 'rollup-rear', x: -5.54, y: 1.62, z: 0, width: 1.12, height: 1.12, shelves: [1.22, 1.66], label: 'Persiana central 202' },
+  { id: 'BL', side: 'Posterior', type: 'hinged-rear', x: -5.54, y: 2.42, z: -0.76, width: 0.42, height: 1.02, shelves: [2.05, 2.50], label: 'Gabinete diamantado izq.' },
+  { id: 'BR', side: 'Posterior', type: 'hinged-rear', x: -5.54, y: 2.42, z: 0.92, width: 0.46, height: 1.02, shelves: [2.05, 2.50], label: 'Gabinete diamantado der.' }
 ];
 
 function freshData() {
@@ -150,6 +150,10 @@ scene.add(keyLight);
 const rimLight = new THREE.DirectionalLight(0x9bc6e5, 1.75);
 rimLight.position.set(-8, 6, -7);
 scene.add(rimLight);
+
+const rearFill = new THREE.DirectionalLight(0xf3f7fa, 1.15);
+rearFill.position.set(-10, 4.5, 2);
+scene.add(rearFill);
 
 const frontFill = new THREE.DirectionalLight(0xffffff, 1.25);
 frontFill.position.set(9, 4, -3);
@@ -678,7 +682,7 @@ function buildHingedCabCompartment(c) {
   cylinder(pivot, `Cerradura ${c.id}`, 0.045, 0.045, 0.035, [-w * 0.72, -0.02, side * 0.028], steel, [Math.PI / 2, 0, 0], 18);
   roundedBox(pivot, `Franja blanca ${c.id}`, [w - 0.02, 0.075, 0.015], [-w / 2, -0.10, side * 0.028], white, 0.005, 2);
 
-  const label = makeLabel(c.id, [c.x, c.y + 0.56, outerZ + side * 0.30]);
+  const label = makeLabel(c.id, [c.x, c.y - 0.16, outerZ + side * 0.28]);
   doorRecords.set(c.id, {
     type: 'hinged',
     pivot,
@@ -898,7 +902,6 @@ for (const side of [-1, 1]) {
 
   // Luces laterales frontales (roja y ámbar)
   roundedBox(vehicle, 'Luz lateral frontal roja', [0.09, 0.14, 0.04], [4.48, 1.64, side * 1.225], lightRed, 0.02);
-  roundedBox(vehicle, 'Luz lateral frontal ámbar', [0.09, 0.10, 0.04], [4.48, 1.46, side * 1.225], lightAmber, 0.018);
   roundedBox(vehicle, 'Luz lateral frontal ámbar', [0.09, 0.10, 0.04], [4.48, 1.46, side * 1.225], lightAmber, 0.018);
 
   // Medallón circular CGBVP en puerta delantera (anillo blanco/naranja y centro dorado)
@@ -1153,12 +1156,13 @@ vehicle.add(rearGroup);
 
 // Panel amarillo posterior segmentado alrededor de B1, BL y BR para dejar los vanos huecos reales
 roundedBox(rearGroup, 'Fondo amarillo superior posterior', [0.04, 0.30, 2.58], [-5.51, 3.08, 0], safetyYellow, 0.012, 2);
-roundedBox(rearGroup, 'Fondo amarillo centro superior posterior', [0.04, 0.76, 1.32], [-5.51, 2.56, 0], safetyYellow, 0.012, 2);
+roundedBox(rearGroup, 'Fondo amarillo centro superior posterior', [0.04, 0.76, 1.08], [-5.51, 2.56, 0.06], safetyYellow, 0.012, 2);
 for (const sideZ of [-1, 1]) {
-  roundedBox(rearGroup, 'Fondo amarillo lateral bajo posterior', [0.04, 0.86, 0.64], [-5.51, 1.47, sideZ * 0.96], safetyYellow, 0.012, 2);
-  roundedBox(rearGroup, 'Columna amarilla borde posterior', [0.04, 1.12, 0.10], [-5.51, 2.42, sideZ * 1.24], safetyYellow, 0.01, 2);
-  roundedBox(rearGroup, 'Columna amarilla interior posterior', [0.04, 1.12, 0.10], [-5.51, 2.42, sideZ * 0.65], safetyYellow, 0.01, 2);
+  roundedBox(rearGroup, 'Fondo amarillo lateral bajo posterior', [0.04, 0.86, 0.68], [-5.51, 1.47, sideZ * 0.93], safetyYellow, 0.012, 2);
 }
+roundedBox(rearGroup, 'Columna amarilla izq. exterior', [0.04, 1.12, 0.28], [-5.51, 2.42, -1.14], safetyYellow, 0.01, 2);
+roundedBox(rearGroup, 'Columna amarilla der. exterior', [0.04, 1.12, 0.14], [-5.51, 2.42, 1.22], safetyYellow, 0.01, 2);
+roundedBox(rearGroup, 'Columna amarilla der. interior', [0.04, 1.12, 0.14], [-5.51, 2.42, 0.62], safetyYellow, 0.01, 2);
 
 // Recorte exacto de chevrones en ^ (V invertida simétrica: suben hacia el centro z = 0) en las zonas visibles
 function addClippedRearChevron(z0, y0, z1, y1, width, material) {
@@ -1197,9 +1201,9 @@ function addClippedRearChevron(z0, y0, z1, y1, width, material) {
     const b = t0 + ((t1 - t0) * (s + 1)) / steps;
     const mz = z0 + 0.5 * (a + b) * dz;
     const my = y0 + 0.5 * (a + b) * dy;
-    const inB1 = Math.abs(mz) < 0.63 && my >= 1.04 && my <= 2.20;
-    const inBL = mz >= -1.20 && mz <= -0.68 && my >= 1.88 && my <= 2.95;
-    const inBR = mz >= 0.68 && mz <= 1.20 && my >= 1.88 && my <= 2.95;
+    const inB1 = Math.abs(mz) < 0.58 && my >= 1.04 && my <= 2.20;
+    const inBL = mz >= -0.99 && mz <= -0.53 && my >= 1.88 && my <= 2.95;
+    const inBR = mz >= 0.67 && mz <= 1.17 && my >= 1.88 && my <= 2.95;
     if (inB1 || inBL || inBR) continue;
 
     const p1 = new THREE.Vector3(-5.535, y0 + a * dy, z0 + a * dz);
@@ -1237,7 +1241,12 @@ const b1Meta = compartmentMeta.find((m) => m.id === 'B1');
   const yTop = c.y + h / 2;
   const outerX = c.x;
 
-  roundedBox(rearGroup, 'Marco B1', [0.08, h + 0.08, w + 0.10], [outerX, c.y, 0], darkMetal, 0.025, 3);
+  // Marco perimetral hueco de B1 (4 listones) para que NO tape las lamas ni la cavidad interior
+  roundedBox(rearGroup, 'Marco sup B1', [0.06, 0.06, w + 0.10], [outerX, yTop + 0.02, 0], darkMetal, 0.015, 2);
+  roundedBox(rearGroup, 'Marco inf B1', [0.06, 0.05, w + 0.10], [outerX, yBottom - 0.01, 0], darkMetal, 0.015, 2);
+  for (const sz of [-1, 1]) {
+    roundedBox(rearGroup, 'Marco lat B1', [0.06, h + 0.06, 0.06], [outerX, c.y, sz * (w / 2 + 0.02)], darkMetal, 0.015, 2);
+  }
   const backB1 = box(rearGroup, 'Fondo interior B1', [0.05, h - 0.04, w - 0.04], [outerX + 0.42, c.y, 0], interiorMat);
   backB1.userData.compartmentId = 'B1';
   selectableDoors.push(backB1);
@@ -1245,6 +1254,7 @@ const b1Meta = compartmentMeta.find((m) => m.id === 'B1');
   box(rearGroup, 'Pared der interior B1', [0.42, h - 0.04, 0.04], [outerX + 0.21, c.y, w / 2 - 0.02], interiorMat);
   box(rearGroup, 'Techo interior B1', [0.42, 0.04, w - 0.04], [outerX + 0.21, yTop - 0.02, 0], interiorMat);
   box(rearGroup, 'Piso interior B1', [0.42, 0.04, w - 0.04], [outerX + 0.21, yBottom + 0.02, 0], aluminum);
+  box(rearGroup, 'Tira LED interior B1', [0.03, 0.025, w - 0.18], [outerX + 0.16, yTop - 0.05, 0], lightWhite, false, false);
   cylinder(rearGroup, 'Tambor enrollador B1', 0.075, 0.075, w - 0.08, [outerX + 0.10, yTop - 0.08, 0], darkMetal, [Math.PI / 2, 0, 0], 18);
 
   for (const sy of c.shelves) {
@@ -1290,23 +1300,33 @@ const b1Meta = compartmentMeta.find((m) => m.id === 'B1');
   });
 })(b1Meta);
 
-// Dos gabinetes verticales diamantados posteriores (BL y BR) abatibles con bisagra exterior
+// Dos gabinetes verticales diamantados posteriores (BL y BR) abatibles con bisagra exterior y marco hueco
 for (const c of compartmentMeta.filter((m) => m.type === 'hinged-rear')) {
   const sideZ = Math.sign(c.z);
-  roundedBox(rearGroup, `Marco gabinete ${c.id}`, [0.07, c.height + 0.06, c.width + 0.06], [c.x, c.y, c.z], darkMetal, 0.02, 2);
-  const cavity = box(rearGroup, `Fondo gabinete ${c.id}`, [0.04, c.height - 0.04, c.width - 0.04], [c.x + 0.25, c.y, c.z], interiorMat);
+  const yTop = c.y + c.height / 2;
+  const yBot = c.y - c.height / 2;
+  roundedBox(rearGroup, `Marco sup ${c.id}`, [0.055, 0.05, c.width + 0.08], [c.x, yTop + 0.015, c.z], darkMetal, 0.015, 2);
+  roundedBox(rearGroup, `Marco inf ${c.id}`, [0.055, 0.05, c.width + 0.08], [c.x, yBot - 0.015, c.z], darkMetal, 0.015, 2);
+  for (const sz of [-1, 1]) {
+    roundedBox(rearGroup, `Marco lat ${c.id}`, [0.055, c.height + 0.06, 0.05], [c.x, c.y, c.z + sz * (c.width / 2 + 0.015)], darkMetal, 0.015, 2);
+  }
+  const cavity = box(rearGroup, `Fondo gabinete ${c.id}`, [0.04, c.height - 0.04, c.width - 0.04], [c.x + 0.30, c.y, c.z], interiorMat);
   cavity.userData.compartmentId = c.id;
   selectableDoors.push(cavity);
+  box(rearGroup, `Pared izq ${c.id}`, [0.30, c.height - 0.04, 0.03], [c.x + 0.15, c.y, c.z - c.width / 2 + 0.015], interiorMat);
+  box(rearGroup, `Pared der ${c.id}`, [0.30, c.height - 0.04, 0.03], [c.x + 0.15, c.y, c.z + c.width / 2 - 0.015], interiorMat);
+  box(rearGroup, `Techo ${c.id}`, [0.30, 0.03, c.width - 0.04], [c.x + 0.15, yTop - 0.015, c.z], interiorMat);
+  box(rearGroup, `Piso ${c.id}`, [0.30, 0.03, c.width - 0.04], [c.x + 0.15, yBot + 0.015, c.z], aluminum);
   for (const sy of c.shelves) {
-    roundedBox(rearGroup, `Bandeja gabinete ${c.id}`, [0.20, 0.035, c.width - 0.08], [c.x + 0.14, sy, c.z], aluminum, 0.01, 2);
+    roundedBox(rearGroup, `Bandeja gabinete ${c.id}`, [0.24, 0.035, c.width - 0.08], [c.x + 0.15, sy, c.z], aluminum, 0.01, 2);
   }
 
-  // Bisagra en borde exterior (z = c.z + sideZ * c.width / 2)
+  // Bisagra en borde hacia el exterior (BL hacia izquierda; BR hacia derecha)
   const pivot = new THREE.Group();
   pivot.position.set(c.x - 0.035, c.y, c.z + sideZ * (c.width / 2));
   rearGroup.add(pivot);
 
-  const door = roundedBox(pivot, `Puerta diamantada ${c.id}`, [0.05, c.height, c.width], [0, 0, -sideZ * (c.width / 2)], diamondMaterial, 0.02, 3);
+  const door = roundedBox(pivot, `Puerta diamantada ${c.id}`, [0.045, c.height, c.width], [0, 0, -sideZ * (c.width / 2)], diamondMaterial, 0.02, 3);
   door.userData.compartmentId = c.id;
   selectableDoors.push(door);
   roundedBox(pivot, `Manija gabinete ${c.id}`, [0.045, 0.16, 0.05], [-0.035, -0.30, -sideZ * (c.width - 0.08)], steel, 0.014, 2);
@@ -1315,7 +1335,7 @@ for (const c of compartmentMeta.filter((m) => m.type === 'hinged-rear')) {
   doorRecords.set(c.id, {
     type: 'hinged',
     pivot,
-    openAngle: sideZ * 1.25,
+    openAngle: sideZ * 1.15,
     side: sideZ,
     open: false,
     angle: 0,
@@ -1340,12 +1360,12 @@ hoseMesh.name = 'Manguera posterior conectada';
 hoseMesh.castShadow = true;
 rearGroup.add(hoseMesh);
 
-// Escalera vertical posterior lado conductor (z = -1.24 a -0.86)
-for (const lz of [-1.24, -0.86]) {
+// Escalera vertical posterior lado conductor (z = -1.28 a -1.00, despejando BL)
+for (const lz of [-1.28, -1.00]) {
   rod(rearGroup, 'Larguero escalera posterior', [-5.62, 0.96, lz], [-5.62, 3.42, lz], 0.022, steel, 12);
 }
 for (let ly = 1.15; ly <= 3.30; ly += 0.30) {
-  rod(rearGroup, 'Peldaño escalera posterior', [-5.64, ly, -1.24], [-5.64, ly, -0.86], 0.017, aluminum, 10);
+  rod(rearGroup, 'Peldaño escalera posterior', [-5.64, ly, -1.28], [-5.64, ly, -1.00], 0.017, aluminum, 10);
 }
 
 // Plataforma y parachoques posterior diamantado + pila de conos naranjas (izquierda) + matrícula EUD-536 (derecha)
