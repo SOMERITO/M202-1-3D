@@ -25,7 +25,7 @@
         <div class="brand-mark"><span> B</span><strong>202</strong></div>
         <div>
           <div class="eyebrow">COMPAÑÍA DE BOMBEROS · JESÚS MARÍA N.º 202</div>
-          <div class="brand-title">Gemelo digital <span> / </span> Unidad B-202</div>
+          <div class="brand-title">Gemelo digital <span> / </span> Unidad M202-1 (B-202)</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -42,8 +42,8 @@
         <section class="panel-section intro-section">
           <div class="section-kicker">PROYECTO EN CONSTRUCCIÓN</div>
           <h1>Explorador<br/>de la máquina</h1>
-          <p>Modelado estructural 3D de B-202: cabina Spartan, bastidor, ejes, seis persianas laterales de distintos tamaños, panel de bomba y conjunto posterior, todo construido con geometría 3D.</p>
-          <div class="status-chip"><span class="status-dot"></span> Modelo 3D · geometría sin texturas fotográficas</div>
+          <p>Modelado estructural 3D fiel a la unidad M202-1: cabina Spartan Metro Star con techo escalonado, panel de bomba Legend Series con mástil de iluminación, dos persianas enrollables por costado (media altura sobre rueda y altura completa posterior), compartimentos bajos de cabina y conjunto posterior completo.</p>
+          <div class="status-chip"><span class="status-dot"></span> Modelo 3D · v3.1 Geometría real M202-1</div>
         </section>
 
         <section class="panel-section">
@@ -59,15 +59,15 @@
         </section>
 
         <section class="panel-section compartments-section">
-          <div class="section-heading"><span>CASILLEROS DE REFERENCIA</span><span class="tiny-count">07</span></div>
-          <p class="section-note">Tres persianas por costado y un portón posterior. Los códigos son de trabajo para el inventario.</p>
+          <div class="section-heading"><span>CASILLEROS DE REFERENCIA</span><span class="tiny-count">09</span></div>
+          <p class="section-note">Persianas enrollables laterales y posterior, gabinetes diamantados traseros y compartimentos de cabina.</p>
           <div class="compartment-list" id="compartment-list"></div>
         </section>
 
-        
+
         <section class="panel-section left-footer">
           <div class="footer-icon">ⓘ</div>
-          <div><strong>Modelado 3D primero</strong><p>Esta etapa no utiliza fotografías como texturas. Cabina, chasis, carrocería, panel de bomba y componentes se construyen con geometría.</p></div>
+          <div><strong>Modelado 3D primero</strong><p>Las persianas enrollables suben verticalmente lama por lama y los compartimentos bajos/traseros abren con bisagra para preparar la ubicación de herramientas.</p></div>
         </section>
       </aside>
 
@@ -80,14 +80,14 @@
           </div>
         </div>
         <div id="three-root" class="three-root">
-          <div class="loading-cover" id="loading-cover"><div class="loader-ring"></div><span id="loading-message">Iniciando el visor 3D de B-202…</span></div>
+          <div class="loading-cover" id="loading-cover"><div class="loader-ring"></div><span id="loading-message">Iniciando el visor 3D de M202-1…</span></div>
           <div class="axis-indicator"><span>X</span><span>Y</span><span>Z</span></div>
           <div class="viewport-hint"><kbd>Arrastrar</kbd> rotar <span>·</span> <kbd>Rueda</kbd> zoom <span>·</span> <kbd>Clic</kbd> seleccionar casillero</div>
-          <div class="model-watermark">B-202 <span>3D · ALPHA</span></div>
+          <div class="model-watermark">M202-1 <span>3D · v3.1</span></div>
         </div>
         <div class="viewport-bottom">
           <div class="selection-readout"><span class="readout-dot"></span><span id="selection-readout">Selecciona un casillero en el modelo o en la lista</span></div>
-          <div class="scale-readout">B-202 · MODELADO GEOMÉTRICO 3D</div>
+          <div class="scale-readout">M202-1 · MODELADO GEOMÉTRICO 3D</div>
         </div>
       </section>
 
@@ -96,8 +96,8 @@
         <div id="empty-detail" class="empty-detail">
           <div class="empty-illustration"><div class="empty-box">＋</div><div class="empty-lines"><i></i><i></i><i></i></div></div>
           <h2>Explora la unidad</h2>
-          <p>Gira la unidad, cambia entre vistas y selecciona los accesos para inspeccionar cada pieza. En esta fase no se han aplicado fotografías como texturas: primero se construye la geometría tridimensional.</p>
-          <div class="empty-tip"><strong>Etapa actual</strong><br/>Modelado geométrico 3D puro. Cuando se aprueben las formas y proporciones, se incorporarán las fotografías como calcomanías sobre las superficies.</div>
+          <p>Gira la unidad, cambia entre vistas y haz clic en cualquier persiana o gabinete para abrirlo y registrar el equipamiento real de tu compañía.</p>
+          <div class="empty-tip"><strong>Etapa actual (v3.1)</strong><br/>Modelado exterior fiel a la M202-1 con persianas enrollables verticales y 9 accesos interactivos listos para cargar herramientas.</div>
         </div>
         <div id="detail-content" class="detail-content" hidden>
           <div class="compartment-title-row">
@@ -121,12 +121,12 @@
           </div>
           <button class="button button-outline full-button" id="close-door-button">Cerrar puerta virtual</button>
         </div>
-        <div class="right-panel-footer"><span>VERSIÓN 3.0 · GEOMETRÍA PURA</span><span>PROYECTO B-202</span></div>
+        <div class="right-panel-footer"><span>VERSIÓN 3.1 · GEOMETRÍA M202-1</span><span>PROYECTO B-202</span></div>
       </aside>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/main.js?v=3.0.1"></script>
+  <script type="module" src="./src/main.js?v=3.1.0"></script>
   <script>
     // Aviso de diagnóstico si el módulo 3D no puede inicializarse.
     window.setTimeout(() => {
@@ -134,7 +134,7 @@
       const message = document.getElementById('loading-message');
       if (cover && !cover.classList.contains('hidden')) {
         cover.classList.add('error');
-        if (message) message.textContent = 'El visor no pudo iniciarse. Extrae el ZIP completo y abre ABRIR_B202_WEB.bat; se requiere conexión a Internet para Three.js.';
+        if (message) message.textContent = 'El visor no pudo iniciarse. Verifica tu conexión a Internet para cargar Three.js y abre el proyecto mediante un servidor HTTP local.';
       }
     }, 12000);
   </script>
