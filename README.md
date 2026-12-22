@@ -1,4 +1,4 @@
-# Gemelo Digital M202-1 (B-202) · v3.1
+# Gemelo Digital M202-1 (B-202) · v3.2
 
 Visor interactivo 3D de la autobomba **M202-1** (placa `EUD-536`) de la Compañía de Bomberos Voluntarios **Jesús María N.º 202** — chasis Spartan Metro Star LFD / carrocería Legend Series.
 
@@ -6,16 +6,29 @@ Visor interactivo 3D de la autobomba **M202-1** (placa `EUD-536`) de la Compañ�
 
 https://somerito.github.io/M202-1-3D/
 
-## Novedades de la versión v3.1 (Geometría real M202-1)
+## Novedades de la versión v3.2
 
-- **Corrección de textos 3D en Three.js r180:** se corrigió el parámetro `depth` en `TextGeometry` (que causaba extrusiones de 50 m) y las orientaciones de rotación (`SPARTAN`, `LEGEND SERIES`, `PERU`, `EUD-536`, `JESUS MARIA`, `202`, `CBP-1284`).
-- **Cabina Spartan Metro Star fiel a las fotografías:** techo escalonado (cabina delantera baja con barra de luces Whelen translúcida y techo trasero elevado para tripulación), parabrisas panorámico dividido, barra LED central en la parrilla, placa frontal integrada y parachoques extendido con malacate, eslinga roja con gancho, bocina/sirena empotradas y reflectores laterales.
-- **Distribución real de compartimentos (9 accesos interactivos):**
-  - **2 persianas enrollables por costado** (`L1`/`R1` de media altura sobre el eje trasero y `L2`/`R2` de altura completa detrás de la rueda), más paño fijo delantero con escudo B-202 y rótulo `CBP-1284`.
-  - **2 compartimentos bajos de cabina** (`LC` y `RC`, marcados `11` bajo la puerta de tripulación) con apertura abatible con bisagra.
-  - **Conjunto posterior real:** persiana central `B1` (`202`), 2 gabinetes verticales diamantados (`BL` y `BR`) abatibles con bisagra, chevrones reflectantes en `^`, barra LED trasera, manguera guinda conectada desde la cama superior a la toma posterior, escalera izquierda y pila de conos naranjas.
-- **Animación realista de apertura:** las persianas enrollables (`L1`, `L2`, `R1`, `R2`, `B1`) suben verticalmente lama por lama ocultándose en el tambor superior; los gabinetes diamantados y puertas bajas de cabina giran sobre sus bisagras.
-- **Módulo de bomba Legend Series completo:** panel principal del lado conductor (lona roja, puerta diamantada `SPARTAN LEGEND SERIES / PERU`, gobernador digital, 6 manómetros, etiquetas de color, descargas, succión maestra de 6", palanca, 5 drenajes y mástil telescópico de iluminación) y cara del lado acompañante cerrada/detallada.
+- **Cierre directo e intuitivo de puertas y persianas:**
+  - Hacer clic nuevamente en una puerta abierta en **3D** o en su botón de la **lista izquierda** la cierra de inmediato (*toggle*).
+  - Botón rápido de **Abrir/Cerrar persiana o puerta** visible arriba en la ficha derecha sin necesidad de hacer scroll (footer sticky que no tapa controles).
+  - Botón **Cerrar puertas** en la barra superior para cerrar todos los accesos y plegar la escalera de una sola vez.
+  - Indicador visual verde (`is-open`) en la lista izquierda mostrando qué puertas están abiertas.
+- **Ruedas reales sin metal sobresaliente:**
+  - Eje delantero con aro blanco convexo, 10 orificios de ventilación y tuercas cromadas **contenidas dentro de la cabina**.
+  - Eje trasero con **doble neumático real** y aro blanco **cóncavo profundo (*deep-dish*)** contenido dentro de la carrocería.
+  - Guardabarros cromados (*fenderettes*) ajustados al ras de cabina y carrocería.
+- **Sin recortes ni superposiciones (clipping):**
+  - Compartimentos `LC`/`RC` (`11`) separados limpiamente del rótulo `JESÚS MARÍA 202`.
+  - Franja reflectante blanca **100 % horizontal y recta** (integrada en puertas `LC`/`RC` y lamas bajas de `L2`/`R2`).
+  - Estribo delantero separado de la rueda delantera y escalón del panel de bomba ajustado.
+  - Parrilla frontal sin ranuras detrás de la placa `EUD-536` y eslinga roja del malacate pegada al parachoques con gancho metálico.
+  - Zona posterior limpia: `BL`/`BR`, manguera guinda, soportes cromados y placa `EUD-536` sin cruzar los pilotos ni los marcos.
+  - Ocultamiento direccional automático de etiquetas 3D según el ángulo de cámara.
+- **Stickers vectoriales HD y mascota del Oso `JM 202`:**
+  - **Oso `JM 202`** en alta resolución en ambas persianas traseras (`L2` y `R2`), mapeado UV **lama por lama** para que suba y se enrolle con la persiana.
+  - **Escudo heráldico B-202** en los paños fijos delanteros, **escudo circular CGBVP** en las puertas delanteras, rótulos **`JESÚS MARÍA` / `202`** con tramado panal reflectante dorado, número **`202`** reflectante en `B1` (enrollable por lamas), placas oficiales **`PERÚ / EUD-536`**, stickers **`SPARTAN LEGEND SERIES`** y **`PERÚ — PROGRESO PARA TODOS`** en el panel de bomba, `CBP-1284`, `11`, `MAQ 202-1` y `202` frontal/parabrisas.
+- **6 conos de seguridad apilados** en la esquina posterior izquierda con doble banda reflectante.
+- **Escalera trasera plegable interactiva:** tramo superior fijo, bisagras laterales y tramo inferior plegado que se despliega suavemente hasta el suelo al hacer clic sobre ella o mediante el botón **Desplegar escalera**.
 
 ## Ejecutar localmente
 
@@ -30,7 +43,3 @@ En Windows también funciona `python -m http.server 8000`. Luego abre `http://lo
 ## Despliegue
 
 El workflow `.github/workflows/deploy-pages.yml` publica `main` mediante GitHub Pages. En **Settings → Pages**, la fuente debe ser **GitHub Actions**.
-
-## Próxima fase: equipamiento interior y aprendizaje
-
-Con la silueta exterior y los 9 accesos validados, la siguiente etapa incorporará herramientas 3D dentro de cada bandeja y un modo de práctica/autoevaluación para memorizar la ubicación exacta de cada equipo en la máquina M202-1.

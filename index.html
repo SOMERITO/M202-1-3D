@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#101820" />
-  <title>B-202 | Gemelo digital 3D</title>
+  <title>M202-1 (B-202) | Gemelo digital 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./src/styles.css?v=3.2.0" />
   <script type="importmap">
     {
       "imports": {
@@ -22,10 +22,10 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <div class="brand-mark"><span> B</span><strong>202</strong></div>
+        <div class="brand-mark"><span>B</span><strong>202</strong></div>
         <div>
           <div class="eyebrow">COMPAÑÍA DE BOMBEROS · JESÚS MARÍA N.º 202</div>
-          <div class="brand-title">Gemelo digital <span> / </span> Unidad M202-1 (B-202)</div>
+          <div class="brand-title">Gemelo digital <span>/</span> Unidad M202-1 (B-202)</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -42,8 +42,8 @@
         <section class="panel-section intro-section">
           <div class="section-kicker">PROYECTO EN CONSTRUCCIÓN</div>
           <h1>Explorador<br/>de la máquina</h1>
-          <p>Modelado estructural 3D fiel a la unidad M202-1: cabina Spartan Metro Star con techo escalonado, panel de bomba Legend Series con mástil de iluminación, dos persianas enrollables por costado (media altura sobre rueda y altura completa posterior), compartimentos bajos de cabina y conjunto posterior completo.</p>
-          <div class="status-chip"><span class="status-dot"></span> Modelo 3D · v3.1 Geometría real M202-1</div>
+          <p>Gemelo 3D fiel a la unidad M202-1: cabina Spartan Metro Star con techo escalonado, emblemas oficiales, mascota del Oso JM 202 en persianas enrollables, 6 conos traseros, escalera plegable animada y 9 accesos interactivos.</p>
+          <div class="status-chip"><span class="status-dot"></span> Modelo 3D · v3.2 Detalle real M202-1</div>
         </section>
 
         <section class="panel-section">
@@ -60,14 +60,13 @@
 
         <section class="panel-section compartments-section">
           <div class="section-heading"><span>CASILLEROS DE REFERENCIA</span><span class="tiny-count">09</span></div>
-          <p class="section-note">Persianas enrollables laterales y posterior, gabinetes diamantados traseros y compartimentos de cabina.</p>
+          <p class="section-note">Haz clic en cualquier puerta o botón para abrirla o cerrarla. Las persianas enrollables suben lama por lama.</p>
           <div class="compartment-list" id="compartment-list"></div>
         </section>
 
-
         <section class="panel-section left-footer">
           <div class="footer-icon">ⓘ</div>
-          <div><strong>Modelado 3D primero</strong><p>Las persianas enrollables suben verticalmente lama por lama y los compartimentos bajos/traseros abren con bisagra para preparar la ubicación de herramientas.</p></div>
+          <div><strong>Interacción directa</strong><p>Clic en puerta (3D o lista) alterna abrir/cerrar. También puedes desplegar la escalera plegable trasera.</p></div>
         </section>
       </aside>
 
@@ -75,6 +74,8 @@
         <div class="viewport-toolbar">
           <div class="view-label"><span class="live-dot"></span><span id="viewport-view-label">VISTA 3D · ÓRBITA LIBRE</span></div>
           <div class="viewport-tools">
+            <button class="tool-button" id="toggle-ladder" title="Desplegar o plegar escalera posterior"><span>⇕</span> <span id="ladder-text">Desplegar escalera</span></button>
+            <button class="tool-button" id="close-all-doors" title="Cerrar todas las puertas y persianas"><span>✕</span> <span>Cerrar puertas</span></button>
             <button class="tool-button" id="reset-camera" title="Restablecer cámara">⌖ <span>Recentrar</span></button>
             <button class="tool-button" id="toggle-labels" title="Mostrar u ocultar etiquetas"><span>◎</span> <span id="labels-text">Ocultar etiquetas</span></button>
           </div>
@@ -82,8 +83,8 @@
         <div id="three-root" class="three-root">
           <div class="loading-cover" id="loading-cover"><div class="loader-ring"></div><span id="loading-message">Iniciando el visor 3D de M202-1…</span></div>
           <div class="axis-indicator"><span>X</span><span>Y</span><span>Z</span></div>
-          <div class="viewport-hint"><kbd>Arrastrar</kbd> rotar <span>·</span> <kbd>Rueda</kbd> zoom <span>·</span> <kbd>Clic</kbd> seleccionar casillero</div>
-          <div class="model-watermark">M202-1 <span>3D · v3.1</span></div>
+          <div class="viewport-hint"><kbd>Arrastrar</kbd> rotar <span>·</span> <kbd>Rueda</kbd> zoom <span>·</span> <kbd>Clic</kbd> abrir / cerrar puerta o escalera</div>
+          <div class="model-watermark">M202-1 <span>3D · v3.2</span></div>
         </div>
         <div class="viewport-bottom">
           <div class="selection-readout"><span class="readout-dot"></span><span id="selection-readout">Selecciona un casillero en el modelo o en la lista</span></div>
@@ -96,14 +97,15 @@
         <div id="empty-detail" class="empty-detail">
           <div class="empty-illustration"><div class="empty-box">＋</div><div class="empty-lines"><i></i><i></i><i></i></div></div>
           <h2>Explora la unidad</h2>
-          <p>Gira la unidad, cambia entre vistas y haz clic en cualquier persiana o gabinete para abrirlo y registrar el equipamiento real de tu compañía.</p>
-          <div class="empty-tip"><strong>Etapa actual (v3.1)</strong><br/>Modelado exterior fiel a la M202-1 con persianas enrollables verticales y 9 accesos interactivos listos para cargar herramientas.</div>
+          <p>Gira la unidad, cambia entre vistas y haz clic en cualquier persiana, gabinete o en la escalera plegable trasera para interactuar con ella.</p>
+          <div class="empty-tip"><strong>Versión 3.2 · Detalle real</strong><br/>Incluye la mascota del Oso JM 202 enrollable por lamas, escudos oficiales B-202 y CGBVP, 6 conos apilados, ruedas ajustadas y escalera trasera plegable animada.</div>
         </div>
         <div id="detail-content" class="detail-content" hidden>
           <div class="compartment-title-row">
             <div><div class="section-kicker" id="detail-side-label">LADO CONDUCTOR</div><h2 id="detail-title">L1</h2></div>
-            <div class="door-state" id="door-state"><span></span> Puerta abierta</div>
+            <div class="door-state" id="door-state"><span></span> Persiana abierta</div>
           </div>
+          <button class="button button-primary full-button quick-door-btn" id="quick-toggle-door" type="button">Cerrar persiana virtual</button>
           <p class="detail-description">Ficha de almacenamiento. Completa los datos cuando revisemos físicamente este espacio.</p>
           <div class="detail-block">
             <div class="detail-block-heading"><span>INVENTARIO</span><span class="tiny-count" id="item-count">0 EQUIPOS</span></div>
@@ -119,14 +121,14 @@
             <textarea id="notes-input" rows="4" maxlength="1200" placeholder="Medidas, ubicación, estado, particularidades…"></textarea>
             <div class="field-hint">Los cambios se guardan en este navegador.</div>
           </div>
-          <button class="button button-outline full-button" id="close-door-button">Cerrar puerta virtual</button>
+          <button class="button button-outline full-button" id="close-door-button" type="button">Cerrar persiana virtual</button>
         </div>
-        <div class="right-panel-footer"><span>VERSIÓN 3.1 · GEOMETRÍA M202-1</span><span>PROYECTO B-202</span></div>
+        <div class="right-panel-footer"><span>VERSIÓN 3.2 · DETALLE M202-1</span><span>PROYECTO B-202</span></div>
       </aside>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/main.js?v=3.1.0"></script>
+  <script type="module" src="./src/main.js?v=3.2.0"></script>
   <script>
     // Aviso de diagnóstico si el módulo 3D no puede inicializarse.
     window.setTimeout(() => {
