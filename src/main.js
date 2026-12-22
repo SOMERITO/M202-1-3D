@@ -102,7 +102,7 @@ scene.background = new THREE.Color('#17232b');
 scene.fog = new THREE.Fog('#17232b', 22, 54);
 
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 130);
-camera.position.set(10.6, 5.1, -11.6);
+camera.position.set(10.8, 5.0, -12.6);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -121,7 +121,7 @@ controls.dampingFactor = 0.065;
 controls.minDistance = 3.2;
 controls.maxDistance = 26;
 controls.maxPolarAngle = Math.PI * 0.49;
-controls.target.set(-0.55, 1.85, 0);
+controls.target.set(-0.35, 1.85, 0);
 controls.update();
 
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1049,7 +1049,9 @@ for (const side of [-1, 1]) {
   // Remates superior, zócalo y franja reflectante blanca 100% HORIZONTAL (y = 1.34)
   roundedBox(bodyGroup, 'Perfil superior carrocería', [5.12, 0.10, 0.095], [-2.96, 3.39, side * 1.335], aluminum, 0.028, 3);
   roundedBox(bodyGroup, 'Borde antideslizante lateral', [5.08, 0.12, 0.085], [-2.96, 3.30, side * 1.355], diamondMaterial, 0.02, 3);
-  roundedBox(bodyGroup, 'Zócalo inferior carrocería', [5.04, 0.12, 0.11], [-2.96, 1.07, side * 1.345], steel, 0.028, 3);
+  // Zócalo inferior segmentado (sin cruzar el arco de rueda trasera x = -3.32 a -1.78)
+  roundedBox(bodyGroup, 'Zócalo inferior delantero', [1.34, 0.12, 0.11], [-1.11, 1.07, side * 1.345], steel, 0.028, 3);
+  roundedBox(bodyGroup, 'Zócalo inferior posterior', [2.16, 0.12, 0.11], [-4.40, 1.07, side * 1.345], steel, 0.028, 3);
 
   // Franja blanca horizontal recta en paño fijo delantero y bordes junto a rueda (L2/R2 la llevan en sus lamas)
   box(bodyGroup, 'Franja blanca carrocería del.', [1.14, 0.085, 0.012], [-0.99, 1.34, side * 1.368], white, false, true);
@@ -1258,7 +1260,7 @@ for (const c of compartmentMeta) {
 }
 
 // -----------------------------------------------------------------------------
-// 4. RUEDAS REALES (CERO METAL SOBRESALIENDO: DELANTERA CONVEXA, TRASERA DUAL)
+// 4. RUEDAS REALES (CERO METAL SOBRESALIENDO: DELANTERA CONVEXA, TRASERA DUAL HUECA)
 // -----------------------------------------------------------------------------
 function makeTireWithTreads(parent, name, radius, width, x, y, z, treadCount = 30) {
   cylinder(parent, name, radius, radius, width, [x, y, z], rubber, [Math.PI / 2, 0, 0], 56);
@@ -1301,37 +1303,69 @@ function makeFrontWheel(x, side) {
   wg.add(fender);
 }
 
-// Rueda trasera dual real con aro blanco cóncavo profundo (deep-dish), contenida dentro de carrocería (z = ±1.36)
+// Rueda trasera dual real con neumático exterior hueco y aro blanco cóncavo profundo (deep-dish), contenida dentro de carrocería (z = ±1.36)
 function makeRearDualWheel(x, side) {
   const wg = new THREE.Group();
   wg.name = `Rueda trasera dual ${side < 0 ? 'izq' : 'der'}`;
   vehicle.add(wg);
 
+  // Neumático interior macizo (oculto tras el exterior)
   makeTireWithTreads(wg, 'Neumático trasero interior', 0.68, 0.27, x, WHEEL_Y, side * 0.80, 28);
-  makeTireWithTreads(wg, 'Neumático trasero exterior', 0.68, 0.28, x, WHEEL_Y, side * 1.13, 28);
 
-  // Pestaña blanca exterior en z = side * 1.255
-  cylinder(wg, 'Pestaña aro trasero', 0.415, 0.415, 0.025, [x, WHEEL_Y, side * 1.255], white, [Math.PI / 2, 0, 0], 48);
+  // Neumático exterior genuinamente hueco (anillo r=0.415..0.68) para dejar ver el aro cóncavo profundo real
+  const tireShape = new THREE.Shape();
+  tireShape.absarc(0, 0, 0.68, 0, Math.PI * 2, false);
+  const tireHole = new THREE.Path();
+  tireHole.absarc(0, 0, 0.415, 0, Math.PI * 2, true);
+  tireShape.holes.push(tireHole);
+  const outerTireGeo = new THREE.ExtrudeGeometry(tireShape, {
+    depth: 0.25,
+    bevelEnabled: true,
+    bevelThickness: 0.015,
+    bevelSize: 0.012,
+    bevelSegments: 3,
+    curveSegments: 48
+  });
+  outerTireGeo.translate(0, 0, -0.125);
+  const outerTire = new THREE.Mesh(outerTireGeo, rubber);
+  outerTire.name = 'Neumático trasero exterior hueco';
+  outerTire.position.set(x, WHEEL_Y, side * 1.13);
+  outerTire.castShadow = true;
+  outerTire.receiveShadow = true;
+  wg.add(outerTire);
+  // Tacos exteriores del neumático trasero
+  for (let k = 0; k < 28; k++) {
+    const a = (k / 28) * Math.PI * 2;
+    const tread = box(wg, 'Neumático trasero exterior taco', [0.10, 0.04, 0.23], [x + Math.sin(a) * 0.678, WHEEL_Y + Math.cos(a) * 0.678, side * 1.13], rubber, false, true);
+    tread.rotation.z = -a;
+  }
+
+  // Pestaña blanca exterior (anillo hueco) alineada con el borde exterior del neumático (z = ±1.258, dentro de carrocería ±1.36)
+  const flangeGeo = new THREE.RingGeometry(0.382, 0.422, 48);
+  const flange = new THREE.Mesh(flangeGeo, whiteDouble);
+  flange.name = 'Pestaña aro trasero';
+  flange.position.set(x, WHEEL_Y, side * 1.258);
+  wg.add(flange);
 
   // Cono cóncavo profundo hacia adentro (side > 0: radio grande en +Z = rTop; side < 0: radio grande en -Z = rBottom)
-  const rTop = side > 0 ? 0.39 : 0.23;
-  const rBot = side > 0 ? 0.23 : 0.39;
-  const dish = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, 0.13, 44, 1, true), whiteDouble);
+  const rTop = side > 0 ? 0.39 : 0.225;
+  const rBot = side > 0 ? 0.225 : 0.39;
+  const dish = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, 0.15, 48, 1, true), whiteDouble);
   dish.name = 'Aro cóncavo trasero';
-  dish.position.set(x, WHEEL_Y, side * 1.19);
+  dish.position.set(x, WHEEL_Y, side * 1.183);
   dish.rotation.x = Math.PI / 2;
   dish.castShadow = true;
   dish.receiveShadow = true;
   wg.add(dish);
 
-  // Plato de fondo blanco en z = side * 1.13 con 10 tuercas y maza motriz negra contenida adentro
-  cylinder(wg, 'Fondo aro trasero', 0.245, 0.245, 0.022, [x, WHEEL_Y, side * 1.13], white, [Math.PI / 2, 0, 0], 36);
+  // Plato de fondo blanco en z = side * 1.108 con 10 tuercas y maza motriz negra contenida adentro
+  cylinder(wg, 'Fondo aro trasero', 0.245, 0.245, 0.025, [x, WHEEL_Y, side * 1.108], white, [Math.PI / 2, 0, 0], 36);
   for (let k = 0; k < 10; k++) {
     const a = (k / 10) * Math.PI * 2;
-    cylinder(wg, 'Tuerca rueda trasera', 0.018, 0.018, 0.032, [x + Math.cos(a) * 0.19, WHEEL_Y + Math.sin(a) * 0.19, side * 1.148], steel, [Math.PI / 2, 0, 0], 10);
+    cylinder(wg, 'Tuerca rueda trasera', 0.019, 0.019, 0.036, [x + Math.cos(a) * 0.185, WHEEL_Y + Math.sin(a) * 0.185, side * 1.128], steel, [Math.PI / 2, 0, 0], 10);
   }
-  cylinder(wg, 'Maza motriz trasera', 0.132, 0.132, 0.12, [x, WHEEL_Y, side * 1.19], black, [Math.PI / 2, 0, 0], 28);
-  cylinder(wg, 'Tapa eje motriz', 0.085, 0.085, 0.025, [x, WHEEL_Y, side * 1.248], darkMetal, [Math.PI / 2, 0, 0], 20);
+  cylinder(wg, 'Maza motriz trasera', 0.128, 0.128, 0.125, [x, WHEEL_Y, side * 1.168], black, [Math.PI / 2, 0, 0], 28);
+  cylinder(wg, 'Tapa eje motriz', 0.082, 0.082, 0.026, [x, WHEEL_Y, side * 1.232], darkMetal, [Math.PI / 2, 0, 0], 20);
 
   // Moldura cromada del guardabarros trasero pegada al ras de carrocería (z = side * 1.368)
   const fender = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.03, 12, 48, Math.PI), steel);
@@ -1474,7 +1508,7 @@ for (const side of [-1, 1]) {
   roundedBox(vehicle, 'Estribo trasero cabina', [0.40, 0.10, 0.22], [1.68, 0.88, side * 1.31], diamondMaterial, 0.028, 3);
 }
 
-// Parabrisas panorámico dividido, limpiaparabrisas y stickers interiores
+// Parabrisas panorámico dividido, limpiaparabrisas y stickers inclinados
 function quadMesh(name, pts, material) {
   const g = new THREE.BufferGeometry();
   const verts = [...pts[0], ...pts[1], ...pts[2], ...pts[0], ...pts[2], ...pts[3]];
@@ -1490,24 +1524,31 @@ function quadMesh(name, pts, material) {
   return m;
 }
 
+// Fondo oscuro del parabrisas + 2 vidrios adelantados por delante del bisel de cabina (cabShape biselado llega a ~4.59 abajo / 4.09 arriba)
+const wsBackingMat = new THREE.MeshStandardMaterial({ color: '#18242b', roughness: 0.25, metalness: 0.18, side: THREE.DoubleSide });
+const wsGlassMat = new THREE.MeshPhysicalMaterial({ color: '#14303e', roughness: 0.08, metalness: 0.08, transparent: true, opacity: 0.72, clearcoat: 1.0, clearcoatRoughness: 0.06, side: THREE.DoubleSide, envMapIntensity: 1.5 });
+quadMesh('Marco oscuro parabrisas', [[4.692, 2.535, -1.16], [4.162, 3.165, -1.16], [4.162, 3.165, 1.16], [4.692, 2.535, 1.16]], black);
 for (const pane of [-1, 1]) {
-  const z0 = pane < 0 ? -0.035 : 0.035;
-  const z1 = pane < 0 ? -1.14 : 1.14;
-  quadMesh('Parabrisas panorámico dividido', [[4.54, 2.50, z1], [4.08, 3.09, z1], [4.08, 3.09, z0], [4.54, 2.50, z0]], glass);
+  const z0 = pane < 0 ? -0.038 : 0.038;
+  const z1 = pane < 0 ? -1.10 : 1.10;
+  quadMesh('Fondo interior parabrisas', [[4.698, 2.56, z1], [4.180, 3.145, z1], [4.180, 3.145, z0], [4.698, 2.56, z0]], wsBackingMat);
+  quadMesh('Parabrisas panorámico dividido', [[4.706, 2.56, z1], [4.188, 3.145, z1], [4.188, 3.145, z0], [4.706, 2.56, z0]], wsGlassMat);
 }
-rod(vehicle, 'Divisor central parabrisas', [4.55, 2.49, 0], [4.08, 3.10, 0], 0.032, black, 12);
+rod(vehicle, 'Divisor central parabrisas', [4.712, 2.545, 0], [4.190, 3.155, 0], 0.034, black, 12);
 for (const side of [-1, 1]) {
-  rod(vehicle, 'Junta lateral parabrisas', [4.54, 2.49, side * 1.16], [4.08, 3.10, side * 1.16], 0.032, black, 12);
-  rod(vehicle, 'Escobilla limpiaparabrisas', [4.52, 2.54, side * 0.16], [4.50, 2.56, side * 0.86], 0.018, black, 10);
-  rod(vehicle, 'Brazo limpiaparabrisas', [4.53, 2.56, side * 0.44], [4.48, 2.60, side * 0.85], 0.014, steel, 8);
+  rod(vehicle, 'Junta lateral parabrisas', [4.706, 2.545, side * 1.13], [4.186, 3.155, side * 1.13], 0.034, black, 12);
+  rod(vehicle, 'Junta inferior parabrisas', [4.706, 2.55, 0], [4.706, 2.55, side * 1.13], 0.026, black, 10);
+  rod(vehicle, 'Junta superior parabrisas', [4.186, 3.15, 0], [4.186, 3.15, side * 1.13], 0.026, black, 10);
+  rod(vehicle, 'Escobilla limpiaparabrisas', [4.712, 2.60, side * 0.16], [4.692, 2.62, side * 0.88], 0.018, black, 10);
+  rod(vehicle, 'Brazo limpiaparabrisas', [4.724, 2.60, side * 0.44], [4.672, 2.68, side * 0.88], 0.013, steel, 8);
 }
 
-// Stickers interiores del parabrisas inclinados al ras del vidrio: "MAQ 202-1" verde lado conductor (-Z), "202" blanco lado acompañante (+Z)
-const wsSlopeAngle = Math.atan2(0.46, 0.59);
-const wsMaqDecal = addDecal(vehicle, 'Sticker MAQ 202-1 parabrisas', maq202Tex, [0.24, 0.14], [4.445, 2.651, -0.58], Math.PI / 2);
+// Stickers del parabrisas inclinados al ras sobre el vidrio adelantado: "MAQ 202-1" verde (-Z), "202" blanco (+Z)
+const wsSlopeAngle = Math.atan2(0.518, 0.585);
+const wsMaqDecal = addDecal(vehicle, 'Sticker MAQ 202-1 parabrisas', maq202Tex, [0.24, 0.14], [4.592, 2.710, -0.58], Math.PI / 2);
 wsMaqDecal.rotation.order = 'YXZ';
 wsMaqDecal.rotation.x = -wsSlopeAngle;
-const ws202Decal = addDecal(vehicle, 'Sticker 202 parabrisas', ws202Tex, [0.34, 0.16], [4.460, 2.631, 0.86], Math.PI / 2);
+const ws202Decal = addDecal(vehicle, 'Sticker 202 parabrisas', ws202Tex, [0.36, 0.17], [4.602, 2.700, 0.84], Math.PI / 2);
 ws202Decal.rotation.order = 'YXZ';
 ws202Decal.rotation.x = -wsSlopeAngle;
 
@@ -1574,7 +1615,7 @@ roundedBox(vehicle, 'Cubierta diamantada parachoques', [0.48, 0.048, 2.62], [4.9
 roundedBox(vehicle, 'Hueco central malacate', [0.045, 0.15, 0.44], [5.19, 0.84, 0], black, 0.02, 2);
 cylinder(vehicle, 'Rodillo malacate', 0.055, 0.055, 0.36, [5.20, 0.84, 0], steel, [Math.PI / 2, 0, 0], 18);
 
-// Eslinga textil roja plana saliendo del malacate hacia abajo a la derecha (-Z), pegada al parachoques (sin sobresalir recto)
+// Eslinga textil roja plana saliendo del malacate hacia abajo a la derecha (-Z), pegada al parachoques
 const slingCurve = new THREE.CatmullRomCurve3([
   new THREE.Vector3(5.20, 0.82, -0.04),
   new THREE.Vector3(5.21, 0.72, -0.18),
@@ -1616,34 +1657,36 @@ vehicle.add(pump);
 roundedBox(pump, 'Cuerpo estructural módulo bomba', [1.30, 2.26, 2.66], [0, 2.22, 0], darkMetal, 0.03, 3);
 roundedBox(pump, 'Cubierta superior módulo bomba', [1.32, 0.12, 2.68], [0, 3.38, 0], diamondMaterial, 0.025, 3);
 
-// Mástil telescópico de iluminación en esquina trasera izquierda de cabina (sin incrustarse en el techo)
-rod(pump, 'Mástil telescópico iluminación', [0.60, 1.56, -1.30], [0.60, 3.84, -1.30], 0.032, steel, 14);
-for (const ay of [1.85, 2.65, 3.40]) {
+// Mástil telescópico de iluminación en esquina trasera izquierda de cabina (ajustado al perfil real)
+rod(pump, 'Mástil telescópico iluminación', [0.60, 1.56, -1.30], [0.60, 3.68, -1.30], 0.032, steel, 14);
+for (const ay of [1.85, 2.65, 3.30]) {
   roundedBox(pump, 'Abrazadera mástil', [0.10, 0.065, 0.10], [0.60, ay, -1.27], aluminum, 0.015, 2);
 }
-roundedBox(pump, 'Carcasa reflector superior', [0.22, 0.18, 0.34], [0.64, 3.92, -1.30], darkMetal, 0.025, 3);
-roundedBox(pump, 'Cabezal reflector superior', [0.24, 0.14, 0.30], [0.66, 3.90, -1.32], lightWhite, 0.02, 2);
+roundedBox(pump, 'Carcasa reflector superior', [0.20, 0.16, 0.30], [0.60, 3.74, -1.30], darkMetal, 0.025, 3);
+roundedBox(pump, 'Cabezal reflector superior', [0.22, 0.12, 0.26], [0.62, 3.73, -1.31], lightWhite, 0.02, 2);
 
 // LADO CONDUCTOR (-Z): Panel de bomba Legend Series
 roundedBox(pump, 'Marco perimetral panel bomba', [1.28, 1.72, 0.075], [0, 2.16, -1.34], steel, 0.03, 3);
 roundedBox(pump, 'Tablero inoxidable bomba', [1.18, 1.60, 0.035], [0, 2.16, -1.38], aluminum, 0.02, 3);
 
-const curtainGeo = new THREE.PlaneGeometry(0.45, 0.70, 8, 10);
+const curtainGeo = new THREE.PlaneGeometry(0.42, 0.44, 8, 10);
 const cPos = curtainGeo.attributes.position;
 for (let i = 0; i < cPos.count; i++) {
-  cPos.setZ(i, 0.025 * Math.sin(((cPos.getX(i) + 0.225) * Math.PI * 8) / 0.45));
+  cPos.setZ(i, 0.022 * Math.sin(((cPos.getX(i) + 0.21) * Math.PI * 8) / 0.42));
 }
 curtainGeo.computeVertexNormals();
 const curtain = new THREE.Mesh(curtainGeo, new THREE.MeshStandardMaterial({ color: '#b82826', roughness: 0.9, side: THREE.DoubleSide }));
 curtain.name = 'Lona roja crosslays bomba';
-curtain.position.set(0.39, 3.36, -1.37);
+curtain.position.set(0.39, 3.24, -1.372);
 pump.add(curtain);
 
+// Fondo oscuro del compartimento superior de crosslays (evita ver huecos laterales)
+roundedBox(pump, 'Cajón superior bomba', [1.26, 0.46, 2.66], [0, 3.25, 0], darkMetal, 0.02, 2);
 // Puerta superior diamantada + stickers "SPARTAN LEGEND SERIES" y "PERÚ — PROGRESO PARA TODOS"
-roundedBox(pump, 'Marco negro puerta superior bomba', [0.78, 0.70, 0.045], [-0.24, 3.36, -1.34], black, 0.02, 3);
-roundedBox(pump, 'Puerta diamantada superior bomba', [0.72, 0.64, 0.035], [-0.24, 3.36, -1.372], diamondMaterial, 0.02, 3);
-addDecal(pump, 'Sticker SPARTAN LEGEND SERIES', spartanLegendTex, [0.64, 0.11], [-0.24, 3.55, -1.394], Math.PI);
-addDecal(pump, 'Sticker PERÚ Progreso para todos', peruProgresoTex, [0.62, 0.19], [-0.24, 3.30, -1.394], Math.PI);
+roundedBox(pump, 'Marco negro puerta superior bomba', [0.76, 0.46, 0.045], [-0.24, 3.24, -1.34], black, 0.018, 3);
+roundedBox(pump, 'Puerta diamantada superior bomba', [0.70, 0.40, 0.035], [-0.24, 3.24, -1.372], diamondMaterial, 0.016, 3);
+addDecal(pump, 'Sticker SPARTAN LEGEND SERIES', spartanLegendTex, [0.60, 0.10], [-0.24, 3.36, -1.394], Math.PI);
+addDecal(pump, 'Sticker PERÚ Progreso para todos', peruProgresoTex, [0.58, 0.18], [-0.24, 3.16, -1.394], Math.PI);
 
 // Gobernador digital, 6 manómetros, etiquetas de color, descargas, succión maestra 6", palanca y 5 drenajes
 roundedBox(pump, 'Marco gobernador digital', [0.42, 0.24, 0.038], [-0.32, 2.80, -1.405], black, 0.018, 2);
@@ -1680,8 +1723,8 @@ roundedBox(pump, 'Luz roja paso panel', [0.16, 0.065, 0.032], [0.32, 1.54, -1.40
 roundedBox(pump, 'Escalón diamantado panel bomba', [1.22, 0.12, 0.44], [-0.02, 1.00, -1.44], diamondMaterial, 0.028, 3);
 
 // LADO ACOMPAÑANTE (+Z)
-roundedBox(pump, 'Panel diamantado derecho bomba', [1.28, 0.70, 0.055], [0, 3.36, 1.34], diamondMaterial, 0.022, 3);
-roundedBox(pump, 'Lona crosslay derecha', [0.44, 0.66, 0.038], [0.38, 3.36, 1.37], burgundy, 0.018, 2);
+roundedBox(pump, 'Panel diamantado derecho bomba', [1.28, 0.46, 0.055], [0, 3.24, 1.34], diamondMaterial, 0.02, 3);
+roundedBox(pump, 'Lona crosslay derecha', [0.42, 0.44, 0.038], [0.38, 3.24, 1.37], burgundy, 0.018, 2);
 roundedBox(pump, 'Marco inoxidable bomba derecha', [1.26, 1.72, 0.075], [0, 2.16, 1.34], steel, 0.03, 3);
 roundedBox(pump, 'Tablero acero bomba derecha', [1.16, 1.58, 0.035], [0, 2.16, 1.38], aluminum, 0.02, 3);
 cylinder(pump, 'Toma maestra derecha', 0.19, 0.19, 0.09, [0.05, 1.76, 1.425], darkMetal, [Math.PI / 2, 0, 0], 28);
@@ -1745,7 +1788,8 @@ for (let offset = -0.75; offset <= 2.25; offset += 0.36) {
 
 roundedBox(rearGroup, 'Cantonera superior posterior', [0.12, 0.16, 2.66], [-5.46, 3.28, 0], diamondMaterial, 0.03, 3);
 addDecal(rearGroup, 'Emblema trasero SPARTAN LEGEND', spartanLegendTex, [0.56, 0.095], [-5.555, 2.96, 0], -Math.PI / 2);
-roundedBox(rearGroup, 'Barra LED horizontal trasera', [0.055, 0.075, 0.98], [-5.555, 2.66, 0], lightWhite, 0.018, 2);
+roundedBox(rearGroup, 'Carcasa barra LED trasera', [0.05, 0.078, 0.94], [-5.545, 2.36, 0], darkMetal, 0.016, 2);
+roundedBox(rearGroup, 'Barra LED horizontal trasera', [0.04, 0.048, 0.88], [-5.565, 2.36, 0], lightWhite, 0.012, 2);
 
 // Persiana posterior central B1 (con "202" reflectante panal dorado mapeado UV por lamas)
 const b1Meta = compartmentMeta.find((m) => m.id === 'B1');
@@ -2130,9 +2174,9 @@ function selectCompartment(id, shouldOpen = true, moveCamera = true) {
 
 function setView(view) {
   const presets = {
-    '3d': { pos: [10.6, 5.1, -11.6], target: [-0.55, 1.85, 0], label: 'VISTA 3D · MODELO ESTRUCTURAL M202-1' },
-    driver: { pos: [-0.5, 3.6, -13.8], target: [-0.5, 1.9, 0], label: 'LATERAL · LADO CONDUCTOR' },
-    passenger: { pos: [-0.5, 3.6, 13.8], target: [-0.5, 1.9, 0], label: 'LATERAL · LADO ACOMPAÑANTE' },
+    '3d': { pos: [10.8, 5.0, -12.6], target: [-0.35, 1.85, 0], label: 'VISTA 3D · MODELO ESTRUCTURAL M202-1' },
+    driver: { pos: [-0.3, 3.4, -15.8], target: [-0.3, 1.85, 0], label: 'LATERAL · LADO CONDUCTOR' },
+    passenger: { pos: [-0.3, 3.4, 15.8], target: [-0.3, 1.85, 0], label: 'LATERAL · LADO ACOMPAÑANTE' },
     front: { pos: [13.5, 3.8, 0], target: [0.0, 1.85, 0], label: 'VISTA FRONTAL' },
     rear: { pos: [-13.6, 3.6, 0], target: [-1.4, 1.85, 0], label: 'VISTA POSTERIOR' },
     top: { pos: [-0.4, 16.5, 0.1], target: [-0.4, 1.3, 0], label: 'VISTA SUPERIOR' }
